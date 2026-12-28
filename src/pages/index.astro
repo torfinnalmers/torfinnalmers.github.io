@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { isPublishableCase } from '../lib/content-schema';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const publishedCases = (await getCollection('cases'))
+  .filter((entry) => isPublishableCase(entry.data))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const earlierWork = (await getCollection('earlierWork')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Torfinn Almers — Principal Designer · Systems & AI"
+  description="Principal Designer in Stockholm connecting business, technology, and human experience in healthcare and complex systems—and building guarded working software with AI coding agents."
+>
+  <section class="prose" aria-labelledby="hero-heading">
+    <p class="eyebrow">Principal Designer · Stockholm, Nordics</p>
+    <h1 id="hero-heading">
+      I follow messy problems to their root causes—and build the working systems underneath.
+    </h1>
+    <p class="lead">
+      Digital experience design, information architecture, and strategy across Sweden, Norway, and Denmark. Since 2026, I also build working software myself by directing AI coding agents under explicit rules and automated checks.
+    </p>
+  </section>
+
+  <section aria-labelledby="cases-heading">
+    <h2 id="cases-heading">Selected Case Studies</h2>
+    <div class="card-grid">
+      {publishedCases.map((entry) => (
+        <article class="card">
+          <p class="card-meta">{entry.data.organization} · {entry.data.period}</p>
+          <h3 style="margin-top: 0;">
+            <a href={`${base}/cases/${entry.id}/`}>{entry.data.title}</a>
+          </h3>
+          <p style="margin: 0;">{entry.data.summary}</p>
+          <ul class="tag-list" aria-label="Key signals">
+            {entry.data.signals.map((signal) => (
+              <li class="tag">{signal}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="ai-meta-heading">
+    <h2 id="ai-meta-heading">How I Build With AI</h2>
+    <article class="card">
+      <p class="card-meta">Meta-Case · Agent Harness & Engineering Boundaries</p>
+      <h3 style="margin-top: 0;">
+        <a href={`${base}/how-i-build-with-ai/`}>
+          I don't read code—I direct AI coding agents with rules, schemas, and fail-first checks.
+        </a>
+      </h3>
+      <p style="margin: 0;">
+        Measured across 142 sessions, governed by closed vocabularies, word-budgeted instruction files, per-suite ratcheting test counts, and the Visibility Test. This site itself runs on the same four-suite harness.
+      </p>
+    </article>
+  </section>
+
+  <section aria-labelledby="earlier-heading">
+    <h2 id="earlier-heading">Selected Earlier Product Work</h2>
+    <div class="card-grid">
+      {earlierWork.map((item) => (
+        <article class="card">
+          <p class="card-meta">{item.data.role}</p>
+          <h3 style="margin-top: 0;">{item.data.title}</h3>
+          <p style="margin: 0; font-weight: 600;">{item.data.subtitle}</p>
+          <p style="margin: 0;">{item.data.summary}</p>
+          <p class="card-meta" style="margin: 0;"><strong>Evidence:</strong> {item.data.evidence}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

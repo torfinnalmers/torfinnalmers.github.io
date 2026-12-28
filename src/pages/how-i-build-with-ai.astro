@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExecSummary from '../components/ui/ExecSummary.astro';
+import SafetyGatesDiagram from '../components/diagrams/SafetyGatesDiagram';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout
+  title="How I Build With AI — Torfinn Almers"
+  description="How Torfinn Almers directs AI coding agents with written briefs, closed schemas, fail-first automated checks, and clear human/engineering boundaries."
+>
+  <p class="eyebrow"><a href={`${base}/`}>← All Work</a> · Meta-Case</p>
+  <div class="prose">
+    <h1>How I Build Working Software With AI Coding Agents</h1>
+    <p class="lead">
+      I am a designer, I don't read code, and I treat the coding agent as my development team and engineering lead—held to explicit rules, schemas, and fail-first automated checks.
+    </p>
+  </div>
+
+  <ExecSummary
+    role="Principal Designer / Agent Harness Architect"
+    scope="Aleris operational systems (Patient Information, Brand OS) plus this public portfolio repository."
+    collaborators="Platform engineer (hosting & release infrastructure), clinicians (medical sign-off), AI coding agents."
+    bottomLine="Measured across 142 sessions: structured 4-line briefs over 800 characters cut turns from 17.6 to 11.7 and halved corrections. Every rule that matters and can be machine-checked becomes a test."
+  />
+
+  <div class="prose">
+    <h2>The Five-Step Operating Loop</h2>
+    <ol>
+      <li><strong>Think first, away from the code:</strong> Strategy and concept work live in a separate folder; what crosses into development is a written brief.</li>
+      <li><strong>Open with four lines:</strong> Goal as an outcome, what is settled, what is mine to decide, and what done looks like. Across 142 sessions, openers under 80 characters averaged 17.6 turns; openers over 800 characters averaged 11.7 turns with half the corrections.</li>
+      <li><strong>Question the plan:</strong> The agent lists the assumptions the plan rests on and checks the cheap ones before building.</li>
+      <li><strong>Build in isolation:</strong> One task, one session, one separate working copy, one pull request.</li>
+      <li><strong>Judge the result, not the code:</strong> Evaluate finished pages and verification evidence—which checks ran, and whether each new check was seen failing first.</li>
+    </ol>
+
+    <h2>If a Rule Matters and a Machine Can Check It, It Should Be a Check</h2>
+    <ul>
+      <li><strong>Fail-first checks:</strong> No check is trusted until seen failing on a real violation.</li>
+      <li><strong>Per-suite ratcheting test counts:</strong> Each test suite is counted separately so one suite cannot silently disappear while others grow.</li>
+      <li><strong>Word-budgeted instruction files:</strong> Shared session instructions stay short, with automated warnings when they grow past budget.</li>
+      <li><strong>Schemas and closed vocabularies:</strong> Documents breaking schema or inventing unexamined status terms do not build.</li>
+      <li><strong>Design rules as tests:</strong> UX and accessibility constraints live directly in automated tests (e.g., no pre-selected form answers, minimum readable print/web sizes, WCAG 2.2 AA).</li>
+    </ul>
+
+    <h2>The Visibility Test (Avoiding Comprehension Debt &amp; Responsibility Gaps)</h2>
+    <p>
+      <strong>Could I see the mistake?</strong> If nobody human understands a system, nobody can carry accountability for it. I handle that by separating <strong>behavioral and domain comprehension</strong> (what I own through visible outputs, closed schemas, and fail-first checks) from <strong>foundation and code comprehension</strong> (owned by a named platform engineer).
+    </p>
+    <p>
+      If a page, flow, or guide is wrong, I can catch it by looking. If an access-control rule is wrong, everything looks fine until it matters. Hosting, authentication, personal data, security code, and production release stay with software engineers and explicit human sign-off. The agent prepares changes and evidence, never deploys on its own word, and never modifies its own permissions.
+    </p>
+
+    <h2>This Site Runs on the Same Harness</h2>
+    <p>
+      This portfolio itself uses a four-suite automated harness (Zod closed vocabularies &amp; word budgets, WCAG token contrast &amp; <code>/llms.txt</code> parity, Playwright + axe-core WCAG 2.2 AA audits, and interactive visual E2E checks) plus a per-suite ratcheting count guard. Inspect the live tokens and primitives on <a href={`${base}/system/`}>/system</a>.
+    </p>
+  </div>
+
+  <SafetyGatesDiagram client:load />
+</BaseLayout>

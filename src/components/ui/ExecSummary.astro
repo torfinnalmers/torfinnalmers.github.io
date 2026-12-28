@@ -1,0 +1,32 @@
+---
+interface Props {
+  role: string;
+  scope: string;
+  collaborators: string;
+  bottomLine: string;
+}
+
+const { role, scope, collaborators, bottomLine } = Astro.props;
+---
+
+<section class="exec-summary" aria-label="Executive summary">
+  <p class="eyebrow">Executive Summary</p>
+  <dl>
+    <div>
+      <dt>Role</dt>
+      <dd>{role}</dd>
+    </div>
+    <div>
+      <dt>Scope</dt>
+      <dd>{scope}</dd>
+    </div>
+    <div>
+      <dt>Collaborators</dt>
+      <dd>{collaborators}</dd>
+    </div>
+    <div>
+      <dt>Bottom Line</dt>
+      <dd>{bottomLine}</dd>
+    </div>
+  </dl>
+</section>

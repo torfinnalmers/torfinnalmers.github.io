@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: `${base}/`, label: 'Work' },
+  { href: `${base}/how-i-build-with-ai/`, label: 'How I Build With AI' },
+  { href: `${base}/system/`, label: 'Design System' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" type="text/plain" href={`${base}/llms.txt`} title="LLM Index" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a class="brand-link" href={`${base}/`}>Torfinn Almers</a>
+        <nav aria-label="Primary">
+          <ul class="site-nav">
+            {navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  aria-current={currentPath === link.href ? 'page' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Torfinn Almers · Principal Designer · Stockholm, Sweden</span>
+        <span>
+          <a href={`${base}/llms.txt`}>/llms.txt</a> ·
+          <a href={`${base}/llms-full.txt`}>/llms-full.txt</a> ·
+          <a href={`${base}/system/`}>/system</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

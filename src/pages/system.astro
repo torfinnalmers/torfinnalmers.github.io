@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExecSummary from '../components/ui/ExecSummary.astro';
+import { designTokens, tokenThemeMeta } from '../tokens';
+import { contrastRatio } from '../lib/content-schema';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const contrastPairs = [
+  {
+    name: 'Primary text on Canvas',
+    fgName: 'color.text.primary',
+    bgName: 'color.surface.canvas',
+    fg: designTokens.color.text.primary.$value,
+    bg: designTokens.color.surface.canvas.$value,
+    min: 4.5,
+  },
+  {
+    name: 'Secondary text on Canvas',
+    fgName: 'color.text.secondary',
+    bgName: 'color.surface.canvas',
+    fg: designTokens.color.text.secondary.$value,
+    bg: designTokens.color.surface.canvas.$value,
+    min: 4.5,
+  },
+  {
+    name: 'Primary text on Elevated',
+    fgName: 'color.text.primary',
+    bgName: 'color.surface.elevated',
+    fg: designTokens.color.text.primary.$value,
+    bg: designTokens.color.surface.elevated.$value,
+    min: 4.5,
+  },
+  {
+    name: 'Accent link on Canvas',
+    fgName: 'color.accent.primary',
+    bgName: 'color.surface.canvas',
+    fg: designTokens.color.accent.primary.$value,
+    bg: designTokens.color.surface.canvas.$value,
+    min: 4.5,
+  },
+  {
+    name: 'Text on Accent button',
+    fgName: 'color.text.onAccent',
+    bgName: 'color.accent.primary',
+    fg: designTokens.color.text.onAccent.$value,
+    bg: designTokens.color.accent.primary.$value,
+    min: 4.5,
+  },
+  {
+    name: 'Strong border on Canvas (UI 3:1)',
+    fgName: 'color.border.strong',
+    bgName: 'color.surface.canvas',
+    fg: designTokens.color.border.strong.$value,
+    bg: designTokens.color.surface.canvas.$value,
+    min: 3.0,
+  },
+];
+---
+
+<BaseLayout
+  title="Design System & Tokens — Torfinn Almers"
+  description="Live W3C design tokens, WCAG 2.2 AA contrast verification, and UI primitives rendered directly from tokens/design-tokens.json."
+>
+  <p class="eyebrow"><a href={`${base}/`}>← All Work</a> · Built-In Component Workbench</p>
+  <div class="prose">
+    <h1>Design System &amp; Tokens</h1>
+    <p class="lead">
+      Active theme: <strong>{tokenThemeMeta.themeName}</strong>. All colors, type scales, and spacing compile from one W3C file (<code>tokens/design-tokens.json</code>) and are verified against WCAG 2.2 AA at build time.
+    </p>
+  </div>
+
+  <section aria-labelledby="contrast-heading">
+    <h2 id="contrast-heading">Semantic Color Contrast Pairs</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Semantic color contrast pairs table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Pair</th>
+          <th scope="col">Preview</th>
+          <th scope="col">Ratio</th>
+          <th scope="col">WCAG Target</th>
+        </tr>
+      </thead>
+      <tbody>
+        {contrastPairs.map((pair) => {
+          const ratio = contrastRatio(pair.fg, pair.bg);
+          const passes = ratio >= pair.min;
+          return (
+            <tr>
+              <td>
+                <strong>{pair.name}</strong>
+                <br />
+                <code>{pair.fgName}</code> ({pair.fg}) on <code>{pair.bgName}</code> ({pair.bg})
+              </td>
+              <td>
+                <span
+                  style={`display:inline-block;padding:0.25rem 0.6rem;border-radius:4px;background:${pair.bg};color:${pair.fg};border:1px solid ${designTokens.color.border.subtle.$value};font-weight:600;`}
+                >
+                  Sample Aa
+                </span>
+              </td>
+              <td><strong>{ratio}:1</strong></td>
+              <td>{passes ? `PASS (>= ${pair.min}:1)` : `FAIL (< ${pair.min}:1)`}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="primitives-heading">
+    <h2 id="primitives-heading">Core Primitives</h2>
+    <ExecSummary
+      role="Principal Designer"
+      scope="Sample executive summary block used at the top of every case study for 90-second skimmers and LLM evaluators."
+      collaborators="Product, Engineering, Clinical & Executive stakeholders"
+      bottomLine="One reusable primitive verified by Playwright + axe-core across desktop and mobile."
+    />
+
+    <div class="card">
+      <p class="card-meta">Tag &amp; Card Primitive</p>
+      <h3 style="margin-top: 0;">Card Heading Sample</h3>
+      <p style="margin: 0;">Body text at {designTokens.typography.fontSize.body.$value} with measure capped at {designTokens.typography.measure.prose.$value}.</p>
+      <ul class="tag-list" aria-label="Sample tags">
+        <li class="tag">W3C Tokens</li>
+        <li class="tag">WCAG 2.2 AA</li>
+        <li class="tag">Zero-JS Default</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

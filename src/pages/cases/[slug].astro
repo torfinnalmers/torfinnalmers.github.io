@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExecSummary from '../../components/ui/ExecSummary.astro';
+import SafetyGatesDiagram from '../../components/diagrams/SafetyGatesDiagram';
+import { isPublishableCase } from '../../lib/content-schema';
+
+export async function getStaticPaths() {
+  const allCases = await getCollection('cases');
+  const publishable = allCases.filter((entry) => isPublishableCase(entry.data));
+  return publishable.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const showSafetyDiagram = entry.id === 'patient-information-ai-editorial';
+---
+
+<BaseLayout title={`${entry.data.title} — Torfinn Almers`} description={entry.data.summary}>
+  <p class="eyebrow">
+    <a href={`${base}/`}>← All Work</a> · {entry.data.organization} · {entry.data.period}
+  </p>
+
+  <article>
+    <header class="prose">
+      <h1>{entry.data.title}</h1>
+      <p class="lead">{entry.data.summary}</p>
+      <ul class="tag-list" aria-label="Case signals">
+        {entry.data.signals.map((signal) => (
+          <li class="tag">{signal}</li>
+        ))}
+      </ul>
+    </header>
+
+    <ExecSummary
+      role={entry.data.role}
+      scope={entry.data.scope}
+      collaborators={entry.data.collaborators}
+      bottomLine={entry.data.bottomLine}
+    />
+
+    {showSafetyDiagram && <SafetyGatesDiagram client:load />}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

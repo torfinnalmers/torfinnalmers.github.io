@@ -1,0 +1,37 @@
+{
+  "name": "torfinn-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tokens": "tsx scripts/build-tokens.ts",
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 npm run tokens && ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "npm run tokens && ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "test:suite1": "vitest run tests/1-schema-content.test.ts",
+    "test:suite2": "vitest run tests/2-tokens-parity.test.ts",
+    "test:suite3": "playwright test tests/3-a11y-wcag.spec.ts",
+    "test:suite4": "playwright test tests/4-visual-e2e.spec.ts",
+    "verify": "npm run build && tsx scripts/check-suite-counts.ts",
+    "verify:update-baselines": "npm run build && tsx scripts/check-suite-counts.ts --update-baselines"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.1",
+    "astro": "^5.7.10",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "gray-matter": "^4.0.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}
