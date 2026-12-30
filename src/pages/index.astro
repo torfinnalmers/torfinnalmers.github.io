@@ -1,9 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BookCoverGlyph from '../components/ui/BookCoverGlyph.astro';
 import { isPublishableCase } from '../lib/content-schema';
+import { SITE } from '../lib/site-data';
+import { personJsonLd, websiteJsonLd } from '../lib/structured-data';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\/$/, '');
 
 const publishedCases = (await getCollection('cases'))
   .filter((entry) => isPublishableCase(entry.data))
@@ -12,67 +16,102 @@ const publishedCases = (await getCollection('cases'))
 const earlierWork = (await getCollection('earlierWork')).sort(
   (a, b) => a.data.order - b.data.order
 );
+
+const bookThemeBySlug: Record<string, { cloth: string; vol: string }> = {
+  'patient-information-ai-editorial': { cloth: 'book-cover--pine', vol: 'Vol. 01' },
+  'ai-readable-brand-system': { cloth: 'book-cover--chestnut', vol: 'Vol. 02' },
+  'nordic-web-strategy-ia': { cloth: 'book-cover--indigo', vol: 'Vol. 03' },
+  'culture-and-patient-experience': { cloth: 'book-cover--moss', vol: 'Vol. 04' },
+};
 ---
 
 <BaseLayout
-  title="Torfinn Almers — Principal Designer · Systems & AI"
-  description="Principal Designer in Stockholm connecting business, technology, and human experience in healthcare and complex systems—and building guarded working software with AI coding agents."
+  title={`${SITE.name} — ${SITE.role} · Systems & AI`}
+  description={SITE.metaDescription}
+  jsonLd={[personJsonLd(siteOrigin), websiteJsonLd(siteOrigin)]}
 >
   <section class="prose" aria-labelledby="hero-heading">
-    <p class="eyebrow">Principal Designer · Stockholm, Nordics</p>
-    <h1 id="hero-heading">
-      I follow messy problems to their root causes—and build the working systems underneath.
-    </h1>
-    <p class="lead">
-      Digital experience design, information architecture, and strategy across Sweden, Norway, and Denmark. Since 2026, I also build working software myself by directing AI coding agents under explicit rules and automated checks.
-    </p>
+    <p class="eyebrow">{SITE.role} · {SITE.region}</p>
+    <h1 id="hero-heading">{SITE.thesis}</h1>
+    <p class="lead">{SITE.heroLead}</p>
+    <ul class="contact-links" aria-label="Profile and contact links">
+      <li><a href={SITE.links.linkedin} data-umami-event="hero-linkedin">LinkedIn</a></li>
+      <li><a href={SITE.links.github} data-umami-event="hero-github">GitHub</a></li>
+      <li><a href={`mailto:${SITE.links.email}`} data-umami-event="hero-email">Email</a></li>
+    </ul>
   </section>
 
   <section aria-labelledby="cases-heading">
-    <h2 id="cases-heading">Selected Case Studies</h2>
-    <div class="card-grid">
-      {publishedCases.map((entry) => (
-        <article class="card">
-          <p class="card-meta">{entry.data.organization} · {entry.data.period}</p>
-          <h3 style="margin-top: 0;">
-            <a href={`${base}/cases/${entry.id}/`}>{entry.data.title}</a>
-          </h3>
-          <p style="margin: 0;">{entry.data.summary}</p>
-          <ul class="tag-list" aria-label="Key signals">
-            {entry.data.signals.map((signal) => (
-              <li class="tag">{signal}</li>
-            ))}
-          </ul>
-        </article>
-      ))}
+    <h2 id="cases-heading">Selected case studies</h2>
+    <div class="book-grid">
+      {publishedCases.map((entry, idx) => {
+        const cover = bookThemeBySlug[entry.id] ?? {
+          cloth: 'book-cover--pine',
+          vol: `Vol. 0${idx + 1}`,
+        };
+        return (
+          <article class={`book-cover ${cover.cloth}`}>
+            <div class="book-cover-top">
+              <div>
+                <p class="book-vol">{cover.vol} · {entry.data.period}</p>
+                <p class="book-org">{entry.data.organization}</p>
+              </div>
+              <BookCoverGlyph slug={entry.id} />
+            </div>
+            <div class="book-cover-body">
+              <h3 class="book-title">
+                <a
+                  href={`${base}/cases/${entry.id}/`}
+                  data-umami-event="open-case"
+                  data-umami-event-case={entry.id}
+                >
+                  {entry.data.title}
+                </a>
+              </h3>
+              <p class="book-summary">{entry.data.summary}</p>
+              <ul class="book-tags" aria-label="Key signals">
+                {entry.data.signals.map((signal) => (
+                  <li class="book-tag">{signal}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        );
+      })}
     </div>
   </section>
 
   <section aria-labelledby="ai-meta-heading">
-    <h2 id="ai-meta-heading">How I Build With AI</h2>
-    <article class="card">
-      <p class="card-meta">Meta-Case · Agent Harness & Engineering Boundaries</p>
-      <h3 style="margin-top: 0;">
-        <a href={`${base}/how-i-build-with-ai/`}>
-          I don't read code—I direct AI coding agents with rules, schemas, and fail-first checks.
-        </a>
-      </h3>
-      <p style="margin: 0;">
-        Measured across 142 sessions, governed by closed vocabularies, word-budgeted instruction files, per-suite ratcheting test counts, and the Visibility Test. This site itself runs on the same four-suite harness.
-      </p>
-    </article>
+    <div class="feature-band">
+      <div class="feature-band-copy">
+        <p class="feature-band-eyebrow">Operating loop · Agent harness &amp; engineering boundaries</p>
+        <h2 id="ai-meta-heading" class="feature-band-title">
+          I don’t read code—I direct AI coding agents with rules, schemas, and fail-first checks.
+        </h2>
+        <p class="feature-band-lead">
+          Measured across 142 sessions, governed by closed vocabularies, word-budgeted instruction files, per-suite ratcheting test counts, and the Visibility Test. This site runs on the same four-suite harness.
+        </p>
+      </div>
+      <a
+        class="btn btn-primary feature-band-cta"
+        href={`${base}/how-i-build-with-ai/`}
+        data-umami-event="open-ai-harness"
+      >
+        How I build with AI →
+      </a>
+    </div>
   </section>
 
   <section aria-labelledby="earlier-heading">
-    <h2 id="earlier-heading">Selected Earlier Product Work</h2>
-    <div class="card-grid">
+    <h2 id="earlier-heading">Selected earlier product work</h2>
+    <div class="card-grid two-col-grid">
       {earlierWork.map((item) => (
         <article class="card">
           <p class="card-meta">{item.data.role}</p>
-          <h3 style="margin-top: 0;">{item.data.title}</h3>
-          <p style="margin: 0; font-weight: 600;">{item.data.subtitle}</p>
-          <p style="margin: 0;">{item.data.summary}</p>
-          <p class="card-meta" style="margin: 0;"><strong>Evidence:</strong> {item.data.evidence}</p>
+          <h3 class="card-title">{item.data.title}</h3>
+          <p class="card-subtitle">{item.data.subtitle}</p>
+          <p class="card-body">{item.data.summary}</p>
+          <p class="card-evidence"><strong>Evidence:</strong> {item.data.evidence}</p>
         </article>
       ))}
     </div>

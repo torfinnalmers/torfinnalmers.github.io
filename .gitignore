@@ -6,3 +6,8 @@ test-results/
 review-screenshots/
 .DS_Store
 *.log
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/

@@ -5,55 +5,199 @@ import { designTokens, tokenThemeMeta } from '../tokens';
 import { contrastRatio } from '../lib/content-schema';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const c = designTokens.color;
+const d = designTokens.darkColor;
 
 const contrastPairs = [
   {
-    name: 'Primary text on Canvas',
+    name: 'Primary ink on Airy Cotton',
+    mode: 'Light',
     fgName: 'color.text.primary',
     bgName: 'color.surface.canvas',
-    fg: designTokens.color.text.primary.$value,
-    bg: designTokens.color.surface.canvas.$value,
+    fg: c.text.primary.$value,
+    bg: c.surface.canvas.$value,
     min: 4.5,
+    swatchClass: 'swatch--primary-cotton',
   },
   {
-    name: 'Secondary text on Canvas',
+    name: 'Secondary ink on Airy Cotton',
+    mode: 'Light',
     fgName: 'color.text.secondary',
     bgName: 'color.surface.canvas',
-    fg: designTokens.color.text.secondary.$value,
-    bg: designTokens.color.surface.canvas.$value,
+    fg: c.text.secondary.$value,
+    bg: c.surface.canvas.$value,
     min: 4.5,
+    swatchClass: 'swatch--secondary-cotton',
   },
   {
-    name: 'Primary text on Elevated',
-    fgName: 'color.text.primary',
-    bgName: 'color.surface.elevated',
-    fg: designTokens.color.text.primary.$value,
-    bg: designTokens.color.surface.elevated.$value,
-    min: 4.5,
-  },
-  {
-    name: 'Accent link on Canvas',
-    fgName: 'color.accent.primary',
+    name: 'Prose link (Nordic Indigo) on Cotton',
+    mode: 'Light',
+    fgName: 'color.text.link',
     bgName: 'color.surface.canvas',
-    fg: designTokens.color.accent.primary.$value,
-    bg: designTokens.color.surface.canvas.$value,
+    fg: c.text.link.$value,
+    bg: c.surface.canvas.$value,
     min: 4.5,
+    swatchClass: 'swatch--link-cotton',
   },
   {
-    name: 'Text on Accent button',
+    name: 'Visited link (Chestnut) on Cotton',
+    mode: 'Light',
+    fgName: 'color.text.linkVisited',
+    bgName: 'color.surface.canvas',
+    fg: c.text.linkVisited.$value,
+    bg: c.surface.canvas.$value,
+    min: 4.5,
+    swatchClass: 'swatch--visited-cotton',
+  },
+  {
+    name: 'Burnished Amber eyebrow on Cotton',
+    mode: 'Light',
+    fgName: 'color.accent.ink',
+    bgName: 'color.surface.canvas',
+    fg: c.accent.ink.$value,
+    bg: c.surface.canvas.$value,
+    min: 4.5,
+    swatchClass: 'swatch--amber-cotton',
+  },
+  {
+    name: 'Espresso ink on Sunlit Gold CTA',
+    mode: 'Both',
     fgName: 'color.text.onAccent',
     bgName: 'color.accent.primary',
-    fg: designTokens.color.text.onAccent.$value,
-    bg: designTokens.color.accent.primary.$value,
+    fg: c.text.onAccent.$value,
+    bg: c.accent.primary.$value,
     min: 4.5,
+    swatchClass: 'swatch--cta-gold',
   },
   {
-    name: 'Strong border on Canvas (UI 3:1)',
-    fgName: 'color.border.strong',
-    bgName: 'color.surface.canvas',
-    fg: designTokens.color.border.strong.$value,
-    bg: designTokens.color.surface.canvas.$value,
-    min: 3.0,
+    name: 'Valid / Clinical semantic slip',
+    mode: 'Light',
+    fgName: 'color.interior.validInk',
+    bgName: 'color.interior.validBg',
+    fg: c.interior.validInk.$value,
+    bg: c.interior.validBg.$value,
+    min: 4.5,
+    swatchClass: 'swatch--valid-light',
+  },
+  {
+    name: 'Automated check semantic slip',
+    mode: 'Light',
+    fgName: 'color.interior.autoInk',
+    bgName: 'color.interior.autoBg',
+    fg: c.interior.autoInk.$value,
+    bg: c.interior.autoBg.$value,
+    min: 4.5,
+    swatchClass: 'swatch--auto-light',
+  },
+  {
+    name: 'Forbidden / Error semantic slip',
+    mode: 'Light',
+    fgName: 'color.interior.blockInk',
+    bgName: 'color.interior.blockBg',
+    fg: c.interior.blockInk.$value,
+    bg: c.interior.blockBg.$value,
+    min: 4.5,
+    swatchClass: 'swatch--block-light',
+  },
+  {
+    name: 'Cotton ink on Deep Pine cover',
+    mode: 'Home /',
+    fgName: 'color.book.onCover',
+    bgName: 'color.book.pine',
+    fg: c.book.onCover.$value,
+    bg: c.book.pine.$value,
+    min: 4.5,
+    swatchClass: 'swatch--book-pine',
+  },
+  {
+    name: 'Cotton ink on Rich Chestnut cover',
+    mode: 'Home /',
+    fgName: 'color.book.onCover',
+    bgName: 'color.book.chestnut',
+    fg: c.book.onCover.$value,
+    bg: c.book.chestnut.$value,
+    min: 4.5,
+    swatchClass: 'swatch--book-chestnut',
+  },
+  {
+    name: 'Cotton ink on Nordic Indigo cover',
+    mode: 'Home /',
+    fgName: 'color.book.onCover',
+    bgName: 'color.book.indigo',
+    fg: c.book.onCover.$value,
+    bg: c.book.indigo.$value,
+    min: 4.5,
+    swatchClass: 'swatch--book-indigo',
+  },
+  {
+    name: 'Cotton ink on Warm Moss cover',
+    mode: 'Home /',
+    fgName: 'color.book.onCover',
+    bgName: 'color.book.moss',
+    fg: c.book.onCover.$value,
+    bg: c.book.moss.$value,
+    min: 4.5,
+    swatchClass: 'swatch--book-moss',
+  },
+  {
+    name: 'Warm Cotton on Dark Forest Wool',
+    mode: 'Dark',
+    fgName: 'darkColor.text.primary',
+    bgName: 'darkColor.surface.canvas',
+    fg: d.text.primary.$value,
+    bg: d.surface.canvas.$value,
+    min: 4.5,
+    swatchClass: 'swatch--primary-wool',
+  },
+  {
+    name: 'Wool Mist on Dark Forest Wool',
+    mode: 'Dark',
+    fgName: 'darkColor.text.secondary',
+    bgName: 'darkColor.surface.canvas',
+    fg: d.text.secondary.$value,
+    bg: d.surface.canvas.$value,
+    min: 4.5,
+    swatchClass: 'swatch--secondary-wool',
+  },
+  {
+    name: 'Mist Indigo link on Dark Forest Wool',
+    mode: 'Dark',
+    fgName: 'darkColor.text.link',
+    bgName: 'darkColor.surface.canvas',
+    fg: d.text.link.$value,
+    bg: d.surface.canvas.$value,
+    min: 4.5,
+    swatchClass: 'swatch--link-wool',
+  },
+  {
+    name: 'Valid / Clinical slip (dark wool)',
+    mode: 'Dark',
+    fgName: 'darkColor.interior.validInk',
+    bgName: 'darkColor.interior.validBg',
+    fg: d.interior.validInk.$value,
+    bg: d.interior.validBg.$value,
+    min: 4.5,
+    swatchClass: 'swatch--valid-dark',
+  },
+  {
+    name: 'Automated check slip (dark wool)',
+    mode: 'Dark',
+    fgName: 'darkColor.interior.autoInk',
+    bgName: 'darkColor.interior.autoBg',
+    fg: d.interior.autoInk.$value,
+    bg: d.interior.autoBg.$value,
+    min: 4.5,
+    swatchClass: 'swatch--auto-dark',
+  },
+  {
+    name: 'Forbidden / Error slip (dark wool)',
+    mode: 'Dark',
+    fgName: 'darkColor.interior.blockInk',
+    bgName: 'darkColor.interior.blockBg',
+    fg: d.interior.blockInk.$value,
+    bg: d.interior.blockBg.$value,
+    min: 4.5,
+    swatchClass: 'swatch--block-dark',
   },
 ];
 ---
@@ -62,71 +206,82 @@ const contrastPairs = [
   title="Design System & Tokens — Torfinn Almers"
   description="Live W3C design tokens, WCAG 2.2 AA contrast verification, and UI primitives rendered directly from tokens/design-tokens.json."
 >
-  <p class="eyebrow"><a href={`${base}/`}>← All Work</a> · Built-In Component Workbench</p>
+  <p class="eyebrow"><a href={`${base}/`}>← All work</a> · Built-in component workbench</p>
   <div class="prose">
-    <h1>Design System &amp; Tokens</h1>
+    <h1>Design system &amp; tokens</h1>
     <p class="lead">
-      Active theme: <strong>{tokenThemeMeta.themeName}</strong>. All colors, type scales, and spacing compile from one W3C file (<code>tokens/design-tokens.json</code>) and are verified against WCAG 2.2 AA at build time.
+      Active theme: <strong>{tokenThemeMeta.themeName}</strong>. All colors, type scales, spacing, and dark-mode overrides compile from one W3C file (<code>tokens/design-tokens.json</code>) and are verified against WCAG 2.2 AA on every build.
     </p>
   </div>
 
   <section aria-labelledby="contrast-heading">
-    <h2 id="contrast-heading">Semantic Color Contrast Pairs</h2>
+    <h2 id="contrast-heading">Verified color contrast pairs</h2>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Semantic color contrast pairs table">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Pair</th>
-          <th scope="col">Preview</th>
-          <th scope="col">Ratio</th>
-          <th scope="col">WCAG Target</th>
-        </tr>
-      </thead>
-      <tbody>
-        {contrastPairs.map((pair) => {
-          const ratio = contrastRatio(pair.fg, pair.bg);
-          const passes = ratio >= pair.min;
-          return (
-            <tr>
-              <td>
-                <strong>{pair.name}</strong>
-                <br />
-                <code>{pair.fgName}</code> ({pair.fg}) on <code>{pair.bgName}</code> ({pair.bg})
-              </td>
-              <td>
-                <span
-                  style={`display:inline-block;padding:0.25rem 0.6rem;border-radius:4px;background:${pair.bg};color:${pair.fg};border:1px solid ${designTokens.color.border.subtle.$value};font-weight:600;`}
-                >
-                  Sample Aa
-                </span>
-              </td>
-              <td><strong>{ratio}:1</strong></td>
-              <td>{passes ? `PASS (>= ${pair.min}:1)` : `FAIL (< ${pair.min}:1)`}</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Pair</th>
+            <th scope="col">Mode</th>
+            <th scope="col">Preview</th>
+            <th scope="col">Ratio</th>
+            <th scope="col">WCAG 2.2</th>
+          </tr>
+        </thead>
+        <tbody>
+          {contrastPairs.map((pair) => {
+            const ratio = contrastRatio(pair.fg, pair.bg);
+            const passes = ratio >= pair.min;
+            return (
+              <tr>
+                <td>
+                  <strong>{pair.name}</strong>
+                  <br />
+                  <code>{pair.fgName}</code> ({pair.fg}) on <code>{pair.bgName}</code> ({pair.bg})
+                </td>
+                <td class="num-cell">{pair.mode}</td>
+                <td>
+                  <span class={`swatch-chip ${pair.swatchClass}`}>Sample Aa</span>
+                </td>
+                <td class="num-cell"><strong>{ratio}:1</strong></td>
+                <td>
+                  <span class={`status-badge ${passes ? 'status-badge--ok' : 'status-badge--fail'}`}>
+                    {passes ? `○ Pass ≥ ${pair.min}:1` : `◇ Fail < ${pair.min}:1`}
+                  </span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section aria-labelledby="primitives-heading">
-    <h2 id="primitives-heading">Core Primitives</h2>
+    <h2 id="primitives-heading">Core primitives</h2>
+
+    <div class="button-row">
+      <a class="btn btn-primary" href={`${base}/how-i-build-with-ai/`}>Primary sunlit-gold CTA</a>
+      <a class="btn btn-secondary" href={`${base}/about/`}>Secondary canvas action</a>
+      <a class="btn btn-ghost" href={`${base}/`}>← Ghost navigation</a>
+    </div>
+
     <ExecSummary
       role="Principal Designer"
-      scope="Sample executive summary block used at the top of every case study for 90-second skimmers and LLM evaluators."
+      scope="Sample borderless executive summary block on Woven Canvas used at the top of every case study for 90-second skimmers and LLM evaluators."
       collaborators="Product, Engineering, Clinical & Executive stakeholders"
-      bottomLine="One reusable primitive verified by Playwright + axe-core across desktop and mobile."
+      bottomLine="One reusable primitive verified by Playwright + axe-core across light and dark modes on desktop and mobile."
     />
 
     <div class="card">
-      <p class="card-meta">Tag &amp; Card Primitive</p>
-      <h3 style="margin-top: 0;">Card Heading Sample</h3>
-      <p style="margin: 0;">Body text at {designTokens.typography.fontSize.body.$value} with measure capped at {designTokens.typography.measure.prose.$value}.</p>
+      <p class="card-meta">Borderless Woven Canvas card</p>
+      <h3 class="card-title">Card heading sample</h3>
+      <p class="card-body">
+        Self-hosted <strong>Schibsted Grotesk</strong> at {designTokens.typography.fontSize.body.$value} body anchor with prose measure capped at {designTokens.typography.measure.prose.$value} and <code>IBM Plex Mono</code> specs at {designTokens.typography.fontSize.monoXs.$value}.
+      </p>
       <ul class="tag-list" aria-label="Sample tags">
-        <li class="tag">W3C Tokens</li>
+        <li class="tag">W3C tokens</li>
         <li class="tag">WCAG 2.2 AA</li>
-        <li class="tag">Zero-JS Default</li>
+        <li class="tag">Self-hosted fonts</li>
       </ul>
     </div>
   </section>

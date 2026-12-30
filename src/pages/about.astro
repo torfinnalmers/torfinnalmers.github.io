@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ABOUT_INTRO, BACKGROUND_TIMELINE, SITE, WORKING_PRINCIPLES } from '../lib/site-data';
+import { personJsonLd } from '../lib/structured-data';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\/$/, '');
+---
+
+<BaseLayout
+  title={`About — ${SITE.name}`}
+  description="Background, working principles, and contact details for Torfinn Almers, Principal Designer in Stockholm working across Sweden, Norway, and Denmark."
+  jsonLd={personJsonLd(siteOrigin)}
+>
+  <p class="eyebrow"><a href={`${base}/`}>← All work</a> · About</p>
+
+  <section class="about-hero" aria-labelledby="about-heading">
+    <div class="prose">
+      <h1 id="about-heading">{ABOUT_INTRO.heading}</h1>
+      <p class="lead">{ABOUT_INTRO.lead}</p>
+      {ABOUT_INTRO.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+    <figure class="plate-figure about-portrait">
+      <picture>
+        <source srcset={`${base}/images/torfinn-portrait-4x3.avif`} type="image/avif" />
+        <img
+          src={`${base}/images/torfinn-portrait-4x3.webp`}
+          alt="Daylight portrait of Torfinn Almers wearing tortoiseshell glasses and a dark collared shirt"
+          width="1200"
+          height="900"
+          class="plate-photo"
+          decoding="async"
+        />
+      </picture>
+      <figcaption class="plate-caption">
+        Torfinn Almers, Principal Designer · Stockholm
+      </figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="principles-heading">
+    <h2 id="principles-heading">How I work</h2>
+    <div class="card-grid two-col-grid">
+      {WORKING_PRINCIPLES.map((item) => (
+        <article class="card">
+          <h3 class="card-title">{item.title}</h3>
+          <p class="card-body">{item.detail}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="background-heading">
+    <h2 id="background-heading">Selected background</h2>
+    <ol class="timeline-list">
+      {BACKGROUND_TIMELINE.map((entry) => (
+        <li class="timeline-item">
+          <p class="card-meta">{entry.period}</p>
+          <h3 class="timeline-role">{entry.role}</h3>
+          <p class="timeline-detail">{entry.detail}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="prose" aria-labelledby="practical-heading">
+    <h2 id="practical-heading">Practical details &amp; contact</h2>
+    <p>
+      <strong>Location:</strong> {SITE.availability}.
+    </p>
+    <p>
+      <strong>Languages:</strong> Fluent in {SITE.languages.join(', ')}.
+    </p>
+    <ul class="contact-links" aria-label="Contact and profile links">
+      <li><a href={`mailto:${SITE.links.email}`} data-umami-event="about-email">{SITE.links.email}</a></li>
+      <li><a href={SITE.links.linkedin} data-umami-event="about-linkedin">LinkedIn</a></li>
+      <li><a href={SITE.links.github} data-umami-event="about-github">GitHub</a></li>
+    </ul>
+  </section>
+</BaseLayout>

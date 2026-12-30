@@ -1,0 +1,5 @@
+{
+  "maxDirectDependencies": 17,
+  "maxTotalInstalledPackages": 600,
+  "note": "Explicit dependency ceiling enforced by Suite 1. Check native HTML/CSS/SVG or existing packages before raising either limit."
+}

@@ -17,6 +17,8 @@
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/schibsted-grotesk": "^6.0.1",
     "astro": "^5.7.10",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

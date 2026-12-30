@@ -1,0 +1,8 @@
+# Portfolio of Torfinn Almers (https://torfinn.work)
+# Search engines and AI assistants are welcome to index all published pages
+# and the plain-text indexes at /llms.txt and /llms-full.txt.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://torfinn.work/sitemap.xml

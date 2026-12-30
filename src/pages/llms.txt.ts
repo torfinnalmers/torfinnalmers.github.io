@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { isPublishableCase } from '../lib/content-schema';
+import { SITE } from '../lib/site-data';
 
 export const GET: APIRoute = async ({ site }) => {
-  const origin = (site?.toString() || 'https://torfinnalmers.github.io').replace(/\/$/, '');
+  const origin = (site?.toString() || 'https://torfinn.work').replace(/\/$/, '');
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const rootUrl = `${origin}${base}`;
 
@@ -16,15 +17,19 @@ export const GET: APIRoute = async ({ site }) => {
   );
 
   const lines = [
-    '# Torfinn Almers — Principal Designer (Stockholm, Nordics)',
+    `# ${SITE.name} — ${SITE.role} (${SITE.region})`,
     '',
-    '> Principal Designer connecting business, technology, and human experience in healthcare and complex systems across Sweden, Norway, and Denmark. Since 2026, builds working software by directing AI coding agents under explicit rules and automated checks.',
+    `> ${SITE.metaDescription}`,
+    '',
+    `Location: ${SITE.location} | Languages: ${SITE.languages.join(', ')}`,
+    `Contact: ${SITE.links.email} | LinkedIn: ${SITE.links.linkedin} | GitHub: ${SITE.links.github}`,
     '',
     '## Core Pages',
     `- [Home](${rootUrl}/): Overview, selected case studies, and earlier product work.`,
     `- [How I Build With AI](${rootUrl}/how-i-build-with-ai/): Operating loop (142 sessions), fail-first checks, closed schemas, and the Visibility Test.`,
+    `- [About](${rootUrl}/about/): Background, working principles, timeline, languages, and contact details.`,
     `- [Design System](${rootUrl}/system/): Live W3C design tokens, WCAG 2.2 AA contrast table, and UI primitives.`,
-    `- [Full Plain-Text Portfolio](${rootUrl}/llms-full.txt): Complete plain-text version of all published case studies.`,
+    `- [Full Plain-Text Portfolio](${rootUrl}/llms-full.txt): Complete plain-text version of all published case studies, AI operating loop, and background.`,
     '',
     '## Published Case Studies',
     ...publishedCases.map(

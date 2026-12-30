@@ -1,6 +1,13 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { isPublishableCase } from '../lib/content-schema';
+import {
+  ABOUT_INTRO,
+  BACKGROUND_TIMELINE,
+  HOW_I_BUILD,
+  SITE,
+  WORKING_PRINCIPLES,
+} from '../lib/site-data';
 
 export const GET: APIRoute = async () => {
   const publishedCases = (await getCollection('cases'))
@@ -12,10 +19,13 @@ export const GET: APIRoute = async () => {
   );
 
   const sections: string[] = [
-    '# Torfinn Almers — Full Plain-Text Portfolio',
+    `# ${SITE.name} — Full Plain-Text Portfolio`,
     '',
-    'Location: Greater Stockholm Metropolitan Area, Sweden (Nordics: SE, NO, DK; Languages: Swedish, Norwegian, Danish, English)',
-    'Role: Principal Designer at Aleris. Digital experience design, information architecture, strategy, and AI-assisted software building.',
+    SITE.thesis,
+    '',
+    `Location: ${SITE.availability} | Languages: ${SITE.languages.join(', ')}`,
+    `Role: ${SITE.role} at Aleris. ${SITE.heroLead}`,
+    `Contact: ${SITE.links.email} | LinkedIn: ${SITE.links.linkedin} | GitHub: ${SITE.links.github}`,
     '',
     '---',
   ];
@@ -35,7 +45,33 @@ export const GET: APIRoute = async () => {
     );
   }
 
-  sections.push('', '# Selected Earlier Product Work', '');
+  sections.push(
+    '',
+    `# ${HOW_I_BUILD.title}`,
+    '',
+    HOW_I_BUILD.lead,
+    '',
+    `Role: ${HOW_I_BUILD.execSummary.role}`,
+    `Scope: ${HOW_I_BUILD.execSummary.scope}`,
+    `Collaborators: ${HOW_I_BUILD.execSummary.collaborators}`,
+    `Bottom Line: ${HOW_I_BUILD.execSummary.bottomLine}`,
+    '',
+    '## The Five-Step Operating Loop',
+    ...HOW_I_BUILD.operatingLoop.map((step, i) => `${i + 1}. **${step.label}:** ${step.detail}`),
+    '',
+    '## If a Rule Matters and a Machine Can Check It, It Should Be a Check',
+    ...HOW_I_BUILD.checkMechanisms.map((item) => `- **${item.label}:** ${item.detail}`),
+    '',
+    '## The Visibility Test',
+    ...HOW_I_BUILD.visibilityTest.flatMap((p) => [p, '']),
+    HOW_I_BUILD.harnessNote,
+    '',
+    '---',
+    '',
+    '# Selected Earlier Product Work',
+    ''
+  );
+
   for (const item of earlierWork) {
     sections.push(
       `## ${item.data.title} — ${item.data.subtitle}`,
@@ -45,6 +81,24 @@ export const GET: APIRoute = async () => {
       ''
     );
   }
+
+  sections.push(
+    '---',
+    '',
+    '# About & Working Principles',
+    '',
+    `## ${ABOUT_INTRO.heading}`,
+    '',
+    ABOUT_INTRO.lead,
+    '',
+    ...ABOUT_INTRO.paragraphs.flatMap((p) => [p, '']),
+    '## How I Work',
+    ...WORKING_PRINCIPLES.map((principle) => `- **${principle.title}:** ${principle.detail}`),
+    '',
+    '## Selected Background',
+    ...BACKGROUND_TIMELINE.map((entry) => `- **${entry.period} — ${entry.role}:** ${entry.detail}`),
+    ''
+  );
 
   return new Response(sections.join('\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

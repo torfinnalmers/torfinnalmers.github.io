@@ -3,26 +3,51 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ExecSummary from '../../components/ui/ExecSummary.astro';
 import SafetyGatesDiagram from '../../components/diagrams/SafetyGatesDiagram';
+import BrandFanOutDiagram from '../../components/diagrams/BrandFanOutDiagram';
+import NordicAlignmentMap from '../../components/diagrams/NordicAlignmentMap';
+import AptAdoptionLadder from '../../components/diagrams/AptAdoptionLadder';
 import { isPublishableCase } from '../../lib/content-schema';
+import { articleJsonLd } from '../../lib/structured-data';
 
 export async function getStaticPaths() {
   const allCases = await getCollection('cases');
-  const publishable = allCases.filter((entry) => isPublishableCase(entry.data));
-  return publishable.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
-  }));
+  const publishable = allCases
+    .filter((entry) => isPublishableCase(entry.data))
+    .sort((a, b) => a.data.order - b.data.order);
+
+  return publishable.map((entry, idx) => {
+    const nextEntry = publishable[(idx + 1) % publishable.length];
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        nextCase:
+          nextEntry && nextEntry.id !== entry.id
+            ? { slug: nextEntry.id, title: nextEntry.data.shortTitle }
+            : null,
+      },
+    };
+  });
 }
 
-const { entry } = Astro.props;
+const { entry, nextCase } = Astro.props;
 const { Content } = await render(entry);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const showSafetyDiagram = entry.id === 'patient-information-ai-editorial';
+const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\/$/, '');
 ---
 
-<BaseLayout title={`${entry.data.title} — Torfinn Almers`} description={entry.data.summary}>
+<BaseLayout
+  title={`${entry.data.title} — Torfinn Almers`}
+  description={entry.data.summary}
+  ogType="article"
+  jsonLd={articleJsonLd(siteOrigin, {
+    headline: entry.data.title,
+    description: entry.data.summary,
+    path: `${base}/cases/${entry.id}/`,
+  })}
+>
   <p class="eyebrow">
-    <a href={`${base}/`}>← All Work</a> · {entry.data.organization} · {entry.data.period}
+    <a href={`${base}/`}>← All work</a> · {entry.data.organization} · {entry.data.period}
   </p>
 
   <article>
@@ -43,10 +68,26 @@ const showSafetyDiagram = entry.id === 'patient-information-ai-editorial';
       bottomLine={entry.data.bottomLine}
     />
 
-    {showSafetyDiagram && <SafetyGatesDiagram client:load />}
+    {entry.id === 'patient-information-ai-editorial' && <SafetyGatesDiagram client:idle />}
+    {entry.id === 'ai-readable-brand-system' && <BrandFanOutDiagram client:idle />}
+    {entry.id === 'nordic-web-strategy-ia' && <NordicAlignmentMap client:idle />}
+    {entry.id === 'culture-and-patient-experience' && <AptAdoptionLadder client:idle />}
 
     <div class="prose">
       <Content />
     </div>
   </article>
+
+  <nav class="case-footer-nav" aria-label="Case navigation">
+    <a href={`${base}/`}>← Back to all work</a>
+    {nextCase && (
+      <a
+        href={`${base}/cases/${nextCase.slug}/`}
+        data-umami-event="next-case"
+        data-umami-event-case={nextCase.slug}
+      >
+        Next case: {nextCase.title} →
+      </a>
+    )}
+  </nav>
 </BaseLayout>

@@ -12,6 +12,7 @@ This repository builds Torfinn Almers's public portfolio site: a content-first s
 6. **Per-suite ratcheting counts:** `tests/suite-baselines.json` records minimum passing test counts for each of the four suites independently. Never lower a baseline without explicit human approval.
 7. **Voice discipline:** Calm, concrete, evidence-led prose. Do not introduce banned AI-slop buzzwords enforced by Suite 1.
 8. **Privacy & NDA boundary:** Never copy private career notes, employer internal files, patient data, or unverified NDA content into this repository.
+9. **Dependency discipline:** Before installing any new package, check whether Astro, native HTML/CSS/SVG, or an existing dependency already covers the need. State the direct + transitive package delta and `npm audit` impact before installing. Triage `npm audit` by actual exposure (shipped client bundle vs. build/test-only toolchain), and never run `npm audit fix --force` without explicit approval. Suite 1 enforces `tests/dependency-budget.json` automatically; never raise the ceiling without explicit human approval.
 
 ## Required Verification Before Finishing Any Task
 

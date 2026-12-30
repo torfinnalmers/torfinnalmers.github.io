@@ -1,21 +1,21 @@
-name: Deploy to GitHub Pages
+name: Verify Portfolio Harness
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  verify-and-build:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,20 +27,6 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Build and run 4-suite harness + ratcheting guard
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://torfinnalmers.github.io' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://torfinn.work' }}
           SITE_BASE: ${{ vars.SITE_BASE || '/' }}
         run: npm run verify
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
-
-  deploy:
-    needs: verify-and-build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

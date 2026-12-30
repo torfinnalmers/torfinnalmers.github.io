@@ -1,19 +1,54 @@
 ---
+import '@fontsource/schibsted-grotesk/400.css';
+import '@fontsource/schibsted-grotesk/600.css';
+import '@fontsource/schibsted-grotesk/400-italic.css';
+import '@fontsource/schibsted-grotesk/600-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/global.css';
+import { SITE } from '../lib/site-data';
 
 interface Props {
   title: string;
   description: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const currentPath = Astro.url.pathname;
+const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\/$/, '');
+const normalize = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const currentPath = normalize(Astro.url.pathname);
+const canonicalUrl = `${siteOrigin}${currentPath}`;
+const ogImageUrl = `${siteOrigin}${base}/og-image.png`;
+
+const jsonLdEntries = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const serializeJsonLd = (data: Record<string, unknown>) =>
+  JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID?.trim() || '';
+const umamiScriptUrl =
+  import.meta.env.PUBLIC_UMAMI_SCRIPT_URL?.trim() || 'https://cloud.umami.is/script.js';
+const umamiDomains = import.meta.env.PUBLIC_UMAMI_DOMAINS?.trim() || '';
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim() || '';
 
 const navLinks = [
   { href: `${base}/`, label: 'Work' },
   { href: `${base}/how-i-build-with-ai/`, label: 'How I Build With AI' },
-  { href: `${base}/system/`, label: 'Design System' },
+  { href: `${base}/about/`, label: 'About' },
 ];
 ---
 
@@ -22,22 +57,76 @@ const navLinks = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#19211D" media="(prefers-color-scheme: dark)" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <link rel="canonical" href={canonicalUrl} />
+    )}
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="32x32" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}/site.webmanifest`} />
     <link rel="alternate" type="text/plain" href={`${base}/llms.txt`} title="LLM Index" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={`${SITE.name} — ${SITE.role} · Systems & AI (torfinn.work)`}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta
+      name="twitter:image:alt"
+      content={`${SITE.name} — ${SITE.role} · Systems & AI (torfinn.work)`}
+    />
+    {jsonLdEntries.map((entry) => (
+      <script is:inline type="application/ld+json" set:html={serializeJsonLd(entry)} />
+    ))}
+    {umamiWebsiteId && (
+      <script
+        is:inline
+        defer
+        src={umamiScriptUrl}
+        data-website-id={umamiWebsiteId}
+        data-do-not-track="true"
+        data-domains={umamiDomains || undefined}
+      />
+    )}
+    {cfBeaconToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+      />
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <div class="container site-header-inner">
-        <a class="brand-link" href={`${base}/`}>Torfinn Almers</a>
+        <a class="brand-link" href={`${base}/`}>{SITE.name}</a>
         <nav aria-label="Primary">
           <ul class="site-nav">
             {navLinks.map((link) => (
               <li>
                 <a
                   href={link.href}
-                  aria-current={currentPath === link.href ? 'page' : undefined}
+                  aria-current={currentPath === normalize(link.href) ? 'page' : undefined}
                 >
                   {link.label}
                 </a>
@@ -56,11 +145,16 @@ const navLinks = [
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>Torfinn Almers · Principal Designer · Stockholm, Sweden</span>
         <span>
-          <a href={`${base}/llms.txt`}>/llms.txt</a> ·
-          <a href={`${base}/llms-full.txt`}>/llms-full.txt</a> ·
-          <a href={`${base}/system/`}>/system</a>
+          {SITE.name} · {SITE.role} · {SITE.location}
+        </span>
+        <span class="footer-links">
+          <a href={SITE.links.linkedin} data-umami-event="footer-linkedin">LinkedIn</a> ·
+          <a href={SITE.links.github} data-umami-event="footer-github">GitHub</a> ·
+          <a href={`mailto:${SITE.links.email}`} data-umami-event="footer-email">Email</a> ·
+          <a href={`${base}/system/`} data-umami-event="footer-system">/system</a> ·
+          <a href={`${base}/llms.txt`} data-umami-event="footer-llms">/llms.txt</a> ·
+          <a href={`${base}/llms-full.txt`} data-umami-event="footer-llms-full">/llms-full.txt</a>
         </span>
       </div>
     </footer>

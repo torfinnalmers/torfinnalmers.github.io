@@ -58,7 +58,7 @@ describe('Suite 1 — Schema, Content & Governance', () => {
       const parsed = CaseFrontmatterSchema.parse(f.data);
       return isPublishableCase(parsed);
     });
-    expect(published.length).toBeGreaterThanOrEqual(1);
+    expect(published.length).toBeGreaterThanOrEqual(4);
 
     for (const entry of published) {
       for (const heading of REQUIRED_CASE_HEADINGS) {
@@ -95,5 +95,74 @@ describe('Suite 1 — Schema, Content & Governance', () => {
         expect(combined, `${entry.file} contains banned term "${term}"`).not.toContain(term);
       }
     }
+
+    const coreFiles = [
+      path.join(root, 'src', 'lib', 'site-data.ts'),
+      path.join(root, 'src', 'pages', 'about.astro'),
+      path.join(root, 'src', 'pages', 'how-i-build-with-ai.astro'),
+      path.join(root, 'src', 'pages', 'index.astro'),
+    ];
+    for (const file of coreFiles) {
+      const text = fs.readFileSync(file, 'utf-8').toLowerCase();
+      for (const term of BANNED_AI_SLOP_TERMS) {
+        expect(text, `${path.relative(root, file)} contains banned term "${term}"`).not.toContain(term);
+      }
+    }
+  });
+
+  it('keeps public source free of local machine paths, no-publish markers, and real draft cases', () => {
+    const srcDir = path.join(root, 'src');
+    const localPathRe = /(\/Users\/[A-Za-z0-9._-]+\/|\/home\/[A-Za-z0-9._-]+\/|C:\\Users\\[A-Za-z0-9._-]+\\)/;
+    const noPublishRe = new RegExp(
+      `\\b(${['DO', 'NOT', 'PUBLISH'].join(' ')}|${['PRIVATE', 'ONLY'].join(' ')})\\b|TODO\\(private\\)`,
+      'i'
+    );
+
+    function walk(dir: string): string[] {
+      const out: string[] = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) out.push(...walk(full));
+        else out.push(full);
+      }
+      return out;
+    }
+
+    for (const file of walk(srcDir)) {
+      const content = fs.readFileSync(file, 'utf-8');
+      const rel = path.relative(root, file);
+      expect(localPathRe.test(content), `Local machine path found in ${rel}`).toBe(false);
+      expect(noPublishRe.test(content), `No-publish marker found in ${rel}`).toBe(false);
+    }
+
+    // Only the synthetic draft-fixture.md may be non-published in public source
+    for (const entry of readCaseFiles()) {
+      const parsed = CaseFrontmatterSchema.parse(entry.data);
+      if (!isPublishableCase(parsed)) {
+        expect(entry.file, `Unpublished real draft "${entry.file}" must stay in private workspace`).toBe('draft-fixture.md');
+      }
+    }
+  });
+
+  it('enforces explicit direct and transitive dependency ceilings from tests/dependency-budget.json', () => {
+    const budget = JSON.parse(
+      fs.readFileSync(path.join(root, 'tests', 'dependency-budget.json'), 'utf-8')
+    );
+    const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf-8'));
+    const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf-8'));
+
+    const directCount =
+      Object.keys(pkg.dependencies ?? {}).length + Object.keys(pkg.devDependencies ?? {}).length;
+    const totalInstalled = Object.keys(lock.packages ?? {}).filter((k) => k !== '').length;
+
+    expect(
+      directCount,
+      `Direct dependencies (${directCount}) exceed ceiling (${budget.maxDirectDependencies}). Check native HTML/CSS/SVG or existing tools before raising tests/dependency-budget.json.`
+    ).toBeLessThanOrEqual(budget.maxDirectDependencies);
+
+    expect(
+      totalInstalled,
+      `Total installed lockfile packages (${totalInstalled}) exceed ceiling (${budget.maxTotalInstalledPackages}).`
+    ).toBeLessThanOrEqual(budget.maxTotalInstalledPackages);
   });
 });
