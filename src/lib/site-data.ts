@@ -2,15 +2,16 @@ export const SITE = {
   name: 'Torfinn Almers',
   role: 'Principal Designer',
   location: 'Stockholm, Sweden',
-  availability: 'Stockholm, Sweden (on-site, hybrid, or remote across the Nordics)',
+  availability: 'Stockholm, Sweden',
   region: 'Stockholm, Nordics',
   languages: ['Swedish', 'Norwegian', 'Danish', 'English'],
-  thesis:
-    'I follow messy problems to their root causes—and build the working systems underneath.',
+  thesis: 'It helps to like a good mess.',
   heroLead:
-    'Digital experience design, information architecture, and strategy in healthcare across Sweden, Norway, and Denmark. Since 2026, I also build working software myself by directing AI coding agents under explicit rules and automated checks.',
+    "I'm a designer at Aleris, a healthcare company in Sweden, Norway, and Denmark. Small questions there usually have strings attached to business, tech, or ways of working. I follow the strings and design ways to deal with what I find.",
+  heroInvite:
+    "If you're untangling something similar, email me and we'll have a fika.",
   metaDescription:
-    'Principal Designer in Stockholm connecting business, technology, and human experience in healthcare and complex systems—and building guarded working software with AI coding agents.',
+    'Principal Designer in Stockholm working on services, information architecture, and design systems in healthcare across Sweden, Norway, and Denmark.',
   links: {
     email: 'torfinn.almers@gmail.com',
     linkedin: 'https://www.linkedin.com/in/torfinn/',
@@ -19,35 +20,35 @@ export const SITE = {
   },
 } as const;
 
+export const HOME_AI_BAND = {
+  title: 'How I build with AI',
+  lead: 'Since early 2026 I also build working software myself by directing AI coding agents under written rules and automated checks—including this site.',
+  ctaLabel: 'How I build with AI →',
+} as const;
+
 export const ABOUT_INTRO = {
-  heading: 'It helps to like a good mess.',
-  lead: 'Working as a Principal Designer in healthcare, I find that simple questions usually connect to business rules, technology, content, or clinic habits. I follow those dependencies to the root cause and build working systems underneath.',
+  heading: 'About me',
+  lead: "Working as a designer in healthcare, I find that it helps to like a good mess. Seemingly innocuous questions usually have strings attached to business, tech, experience, or ways of working. I'm good at following those strings and designing ways to deal with the root causes.",
   paragraphs: [
-    'I started at Aleris in 2021 as a consultant on the patient booking service. Following dependencies led from booking to the three-country website rebuild, to consolidating more than 1,000 local patient documents, to an AI-readable brand system, and to 50-minute team workshops inside clinics.',
-    'Since early 2026, I also build working software myself by directing AI coding agents under written briefs and fail-first checks. Hosting, security, and clinical sign-off stay with named engineers and clinicians.',
+    'I started at Aleris in 2021 as a consultant on the patient booking service. From there, the work expanded into the three-country website rebuild, consolidating over 1,000 local patient documents, an AI-readable brand system, and 50-minute clinic workshops.',
   ],
 } as const;
 
 export const WORKING_PRINCIPLES = [
   {
-    title: 'Follow the strings before drawing screens',
+    title: 'Trace dependencies before drawing screens',
     detail:
       'Surface briefs usually point to deeper dependencies across business rules, technology, and team habits. I map those dependencies before locking in an interface.',
   },
   {
     title: 'Design systems that both people and models can use',
     detail:
-      'Whether a guideline is read by a nurse or a language model, it needs one shared source of truth and clear boundaries without hidden contradictions.',
+      'Whether a guideline is read by a nurse or a language model, it needs clear rules and boundaries without hidden contradictions.',
   },
   {
     title: 'Turn important rules into automated checks',
     detail:
-      'Prose instructions drift over time. When a rule matters and a machine can check it, I put it in a schema or test and watch the check fail before trusting it.',
-  },
-  {
-    title: 'Keep accountability where comprehension lives',
-    detail:
-      'I own visible behavior, content rules, and schemas. Hosting, personal data, security code, and clinical sign-off stay with named engineers and clinicians.',
+      'Written guidelines drift over time. When a rule matters and a computer can check it, I turn it into an automated check—and prove it catches a real mistake before trusting it.',
   },
 ] as const;
 
@@ -91,72 +92,91 @@ export const BACKGROUND_TIMELINE = [
 ] as const;
 
 export const HOW_I_BUILD = {
-  title: 'How I Build Working Software With AI Coding Agents',
-  lead: "I am a designer, I don't read code, and I treat the coding agent as my development team and engineering lead—held to explicit rules, schemas, and fail-first automated checks.",
+  title: 'How I build software with AI coding agents',
+  lead: 'I work as a designer directing AI coding agents with written briefs, strict content rules, and automated checks. Hosting, security, and production release stay with named engineers.',
   execSummary: {
-    role: 'Principal Designer / Agent Harness Architect',
-    scope: 'Aleris operational systems (Patient Information, Brand System) plus this public portfolio repository.',
+    role: 'Principal Designer',
+    scope: 'Aleris operational tools (patient guides and the brand system) plus this public portfolio site.',
     collaborators:
       'Platform engineer (hosting & release infrastructure), clinicians (medical sign-off), AI coding agents.',
     bottomLine:
-      'Measured across 142 sessions: structured 4-line briefs over 800 characters cut turns from 17.6 to 11.7 and halved corrections. Every rule that matters and can be machine-checked becomes a test.',
+      'I write a clear brief before starting a coding session, turn rules a computer can check into automated tests, and review the live pages before handing off to engineering.',
   },
   operatingLoop: [
     {
       label: 'Think first, away from the code',
       detail:
-        'Strategy and concept work live in a separate folder; what crosses into development is a written brief.',
+        'Strategy and concept work live in a separate workspace. Only a clear written brief crosses into building.',
     },
     {
-      label: 'Open with four lines',
+      label: 'Start with a written brief',
       detail:
-        'Goal as an outcome, what is settled, what is mine to decide, and what done looks like. Across 142 sessions, openers under 80 characters averaged 17.6 turns; openers over 800 characters averaged 11.7 turns with half the corrections.',
+        "For anything substantial, I start with four parts: the goal, what is already decided, what is still open, and what done looks like. I looked back at 142 sessions. The ones I opened with a long message took about a third fewer rounds than the ones I opened with a single line, and needed about half as many corrections. That doesn't prove the brief made the difference, but I write one now.",
     },
     {
       label: 'Question the plan',
       detail:
-        'The agent lists the assumptions the plan rests on and checks the cheap ones before building.',
+        'Before writing code, the agent lists the assumptions its plan relies on and checks the easy ones first.',
     },
     {
       label: 'Build in isolation',
-      detail: 'One task, one session, one separate working copy, one pull request.',
+      detail:
+        'Larger changes are built in a separate copy of the project so unfinished work stays off the live site until reviewed.',
     },
     {
-      label: 'Judge the result, not the code',
+      label: 'Check the live work and the evidence',
       detail:
-        'Evaluate finished pages and verification evidence—which checks ran, and whether each new check was seen failing first.',
+        'I test how the pages behave, push back on bloat or weak technical choices, and verify which checks actually ran before handing anything over for engineering review.',
     },
   ],
   checkMechanisms: [
     {
-      label: 'Fail-first checks',
-      detail: 'No check is trusted until seen failing on a real violation.',
+      label: 'Checks proven to catch real mistakes',
+      detail:
+        'Before trusting a new check, I plant a deliberate mistake and watch it fail. That weeds out checks that pass without testing anything.',
     },
     {
-      label: 'Per-suite ratcheting test counts',
+      label: 'Guard against missing checks',
       detail:
-        'Each test suite is counted separately so one suite cannot silently disappear while others grow.',
+        'Coding agents can sometimes pass a check by quietly deleting tests. Counting each group of checks separately blocks any update if a group shrinks.',
     },
     {
-      label: 'Word-budgeted instruction files',
+      label: 'Short, capped rule files',
       detail:
-        'Shared session instructions stay short, with automated warnings when they grow past budget.',
+        'When instruction files grow too long, AI agents start ignoring parts of them. An automated word limit keeps shared rules short enough to be followed.',
     },
     {
-      label: 'Schemas and closed vocabularies',
+      label: 'Strict status and content rules',
       detail:
-        'Documents breaking schema or inventing unexamined status terms do not build.',
+        'Every document must fill in required fields and use one of three agreed stages (draft, review, or published). Incomplete or mislabelled files cannot publish.',
     },
     {
-      label: 'Design rules as tests',
+      label: 'Design and accessibility rules as checks',
       detail:
-        'UX and accessibility constraints live directly in automated tests (for example, no pre-selected form answers, minimum readable print and web sizes, WCAG 2.2 AA).',
+        'UX and accessibility standards run automatically on every build—for example, no pre-selected form answers, readable text sizes, and WCAG 2.2 AA contrast.',
     },
   ],
   visibilityTest: [
-    'Could I see the mistake? If nobody human understands a system, nobody can carry accountability for it. I handle that by separating behavioral and domain comprehension (what I own through visible outputs, closed schemas, and fail-first checks) from foundation and code comprehension (owned by a named platform engineer).',
+    'Could I see the mistake? If no person understands a system, nobody can take responsibility for it. I try to keep the boundary clear: I own visible behavior, content rules, and automated checks, while a named platform engineer owns the code foundation and infrastructure.',
     'If a page, flow, or guide is wrong, I can catch it by looking. If an access-control rule is wrong, everything looks fine until it matters. Hosting, authentication, personal data, security code, and production release stay with software engineers and explicit human sign-off. The agent prepares changes and evidence, never deploys on its own word, and never modifies its own permissions.',
   ],
   harnessNote:
-    'This portfolio itself uses a four-suite automated harness (Zod closed vocabularies & word budgets, WCAG token contrast & /llms.txt parity, Playwright + axe-core WCAG 2.2 AA audits, and interactive visual E2E checks) plus a per-suite ratcheting count guard.',
+    'I designed the layout, edited the copy, and set the rules; coding agents wrote the code. Every change runs through automated checks for missing content, accessibility (contrast, keyboard navigation, screen-reader structure), interactive behavior, and keeping the plain-text AI summary in sync with the live pages. A count guard also blocks any update if a group of checks shrinks.',
+} as const;
+
+export const CONTACT_INVITE = {
+  heading: 'Say hello or grab a fika',
+  lead: 'Curious about a case, or want to compare notes on building with AI? Send an email—I am glad to meet for a fika in Stockholm or a short video call.',
+  emailSubject: 'Fika or quick chat via torfinn.work',
+  ctaLabel: 'Email me →',
+  askMeHeading: 'Ask me about',
+  askMeTopics: [
+    'Designing services and content systems in regulated healthcare',
+    'Directing AI coding agents as a designer with written rules and automated checks',
+    'Coordinating design, web strategy, and teams across Sweden, Norway, and Denmark',
+  ],
+  casePrompt: 'Questions about how this worked, or what did not?',
+  caseLinkLabel: 'Send me an email',
+  aiPrompt: 'Curious how this works in practice, or want to compare notes?',
+  aiEmailSubject: 'Comparing notes on building with AI (torfinn.work)',
 } as const;

@@ -57,23 +57,25 @@ test.describe('Suite 4 — Functional & Visual Verification', () => {
   test('primary navigation and case-to-case footer navigation work end-to-end', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
 
+    await expect(page.getByRole('heading', { name: /It helps to like a good mess/i })).toBeVisible();
+
     const nav = page.getByRole('navigation', { name: 'Primary' });
     await nav.getByRole('link', { name: 'About' }).click();
     await expect(page).toHaveURL(/\/about\/$/);
-    await expect(page.getByRole('heading', { name: /It helps to like a good mess/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /About me/i })).toBeVisible();
     await expect(page.getByAltText(/Daylight portrait of Torfinn Almers/i)).toBeVisible();
 
-    await nav.getByRole('link', { name: 'How I Build With AI' }).click();
+    await nav.getByRole('link', { name: 'How I build with AI' }).click();
     await expect(page).toHaveURL(/\/how-i-build-with-ai\/$/);
 
     await page.goto('/cases/patient-information-ai-editorial/', { waitUntil: 'networkidle' });
     const caseNav = page.getByRole('navigation', { name: 'Case navigation' });
     await caseNav.getByRole('link', { name: /Next case:/i }).click();
+    await expect(page).toHaveURL(/\/cases\/culture-and-patient-experience\/$/);
+    await caseNav.getByRole('link', { name: /Next case:/i }).click();
     await expect(page).toHaveURL(/\/cases\/ai-readable-brand-system\/$/);
     await caseNav.getByRole('link', { name: /Next case:/i }).click();
     await expect(page).toHaveURL(/\/cases\/nordic-web-strategy-ia\/$/);
-    await caseNav.getByRole('link', { name: /Next case:/i }).click();
-    await expect(page).toHaveURL(/\/cases\/culture-and-patient-experience\/$/);
   });
 
   test('Case 01 SafetyGatesDiagram fused tablist works via click and arrow keys', async ({ page }) => {
@@ -82,7 +84,7 @@ test.describe('Suite 4 — Functional & Visual Verification', () => {
 
     const tab01 = page.getByRole('tab', { name: /01.*Content integrity/i });
     const tab02 = page.getByRole('tab', { name: /02.*Closed status gate/i });
-    const tab05 = page.getByRole('tab', { name: /05.*4,000\+ tests/i });
+    const tab05 = page.getByRole('tab', { name: /05.*4,000\+ automated tests/i });
 
     await tab01.scrollIntoViewIfNeeded();
     await expect(tab01).toHaveAttribute('aria-selected', 'true');
@@ -90,13 +92,13 @@ test.describe('Suite 4 — Functional & Visual Verification', () => {
     await tab05.click();
     await expect(tab05).toHaveAttribute('aria-selected', 'true');
     await expect(tab01).toHaveAttribute('aria-selected', 'false');
-    await expect(page.getByText(/blocks the upload/i)).toBeVisible();
+    await expect(page.getByText(/upload is blocked/i)).toBeVisible();
 
     await tab01.click();
     await tab01.focus();
     await page.keyboard.press('ArrowRight');
     await expect(tab02).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByText(/mismatched agent terms/i)).toBeVisible();
+    await expect(page.getByText(/status name the publishing tool does not recognize/i)).toBeVisible();
   });
 
   test('Case 02, 03, 04, and 05 interactive NDA-safe diagrams respond to click and keyboard', async ({ page }) => {
@@ -107,7 +109,7 @@ test.describe('Suite 4 — Functional & Visual Verification', () => {
     await brandTab3.scrollIntoViewIfNeeded();
     await brandTab3.click();
     await expect(brandTab3).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByText(/without scraping navigation/i)).toBeVisible();
+    await expect(page.getByText(/without having to read past menus/i)).toBeVisible();
     await expect(page.getByText(/Forbidden · Automated chat reply/i)).toBeVisible();
 
     // Case 03: NordicAlignmentMap
@@ -117,7 +119,7 @@ test.describe('Suite 4 — Functional & Visual Verification', () => {
     await stage04.scrollIntoViewIfNeeded();
     await stage04.click();
     await expect(stage04).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByText(/free-text quality survey replies/i)).toBeVisible();
+    await expect(page.getByText(/adopted the shared templates/i)).toBeVisible();
 
     // Case 04: AptAdoptionLadder
     await page.goto('/cases/culture-and-patient-experience/', { waitUntil: 'networkidle' });
@@ -147,9 +149,10 @@ test.describe('Suite 4 — Functional & Visual Verification', () => {
       { route: '/', name: 'home-mobile.png', width: 390, height: 844, scheme: 'light' },
       { route: '/about/', name: 'about-desktop.png', width: 1440, height: 900, scheme: 'light' },
       { route: '/cases/patient-information-ai-editorial/', name: 'case01-desktop.png', width: 1440, height: 900, scheme: 'light' },
-      { route: '/cases/ai-readable-brand-system/', name: 'case02-desktop.png', width: 1440, height: 900, scheme: 'light' },
-      { route: '/cases/nordic-web-strategy-ia/', name: 'case03-desktop.png', width: 1440, height: 900, scheme: 'light' },
-      { route: '/cases/culture-and-patient-experience/', name: 'case04-desktop.png', width: 1440, height: 900, scheme: 'light' },
+      { route: '/cases/culture-and-patient-experience/', name: 'case02-workshop-desktop.png', width: 1440, height: 900, scheme: 'light' },
+      { route: '/cases/culture-and-patient-experience/', name: 'case02-workshop-mobile.png', width: 390, height: 844, scheme: 'light' },
+      { route: '/cases/ai-readable-brand-system/', name: 'case03-brand-desktop.png', width: 1440, height: 900, scheme: 'light' },
+      { route: '/cases/nordic-web-strategy-ia/', name: 'case04-web-desktop.png', width: 1440, height: 900, scheme: 'light' },
       { route: '/how-i-build-with-ai/', name: 'ai-desktop.png', width: 1440, height: 900, scheme: 'light' },
       { route: '/system/', name: 'system-desktop.png', width: 1440, height: 900, scheme: 'light' },
       { route: '/system/', name: 'system-dark-desktop.png', width: 1440, height: 900, scheme: 'dark' },
@@ -159,6 +162,13 @@ test.describe('Suite 4 — Functional & Visual Verification', () => {
       await page.emulateMedia({ colorScheme: shot.scheme });
       await page.setViewportSize({ width: shot.width, height: shot.height });
       await page.goto(shot.route, { waitUntil: 'networkidle' });
+      await page.evaluate(async () => {
+        for (const img of Array.from(document.querySelectorAll('img'))) {
+          img.scrollIntoView();
+          await img.decode().catch(() => {});
+        }
+        window.scrollTo(0, 0);
+      });
       const outPath = path.join(SCREENSHOT_DIR, shot.name);
       await page.screenshot({ path: outPath, fullPage: true });
       expect(fs.existsSync(outPath)).toBe(true);

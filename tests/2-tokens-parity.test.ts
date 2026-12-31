@@ -5,6 +5,7 @@ import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
 import { compileTokensOutput } from '../scripts/build-tokens';
 import { CaseFrontmatterSchema, contrastRatio, isPublishableCase } from '../src/lib/content-schema';
+import { HOW_I_BUILD } from '../src/lib/site-data';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
@@ -170,7 +171,7 @@ describe('Suite 2 — Design Tokens & Single-Source Parity', () => {
     const navLabels = [...(navMatch?.[1].matchAll(/<a[^>]*>([\s\S]*?)<\/a>/g) || [])].map((m) =>
       m[1].trim()
     );
-    expect(navLabels).toEqual(['Work', 'How I Build With AI', 'About']);
+    expect(navLabels).toEqual(['Work', 'How I build with AI', 'About']);
 
     expect(fs.existsSync(path.join(distDir, 'about', 'index.html'))).toBe(true);
     expect(
@@ -183,7 +184,7 @@ describe('Suite 2 — Design Tokens & Single-Source Parity', () => {
     expect(llmsTxt).toContain('/about/');
     expect(llmsTxt).toContain('/how-i-build-with-ai/');
     expect(llmsFull).toContain('# About & Working Principles');
-    expect(llmsFull).toContain('# How I Build Working Software With AI Coding Agents');
+    expect(llmsFull).toContain(`# ${HOW_I_BUILD.title}`);
   });
 
   it('enforces Felt Canvas Gold hard rules in CSS and built HTML (no pure #fff/#000, no exterior covers inside cases, no CDN fonts, no inline styles)', () => {

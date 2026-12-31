@@ -19,7 +19,7 @@ const SAFETY_GATES: SafetyGate[] = [
     ownerType: 'auto',
     tabOwnerLabel: 'Automated',
     ownerLabel: 'Automated check',
-    rule: 'Documents with missing or duplicate components, or broken cross-references between questions, fail build and cannot be generated.',
+    rule: 'Guides with missing or duplicate content blocks, or broken cross-references between questions, stop the build and cannot be generated.',
     failureModePrevented: 'Broken patient forms or missing preparation steps silently reaching a clinic.',
   },
   {
@@ -29,8 +29,8 @@ const SAFETY_GATES: SafetyGate[] = [
     ownerType: 'auto',
     tabOwnerLabel: 'Automated',
     ownerLabel: 'Automated check',
-    rule: 'Only explicit shared stages (draft, review, published) are accepted; drafts and unknown statuses never publish.',
-    failureModePrevented: 'Silent publishing gaps like mismatched agent terms ("active" vs "released").',
+    rule: 'Only three agreed stages (draft, review, published) are accepted; drafts and unrecognized statuses never publish.',
+    failureModePrevented: 'Silent publishing gaps when a guide uses a status name the publishing tool does not recognize (such as "released" instead of "active").',
   },
   {
     id: 'tiered-approval',
@@ -50,17 +50,17 @@ const SAFETY_GATES: SafetyGate[] = [
     tabOwnerLabel: 'Automated',
     ownerLabel: 'Automated check',
     rule: 'A Word proof of an updated version cannot be generated without an explicit list of what changed.',
-    failureModePrevented: 'Clinicians forced to diff long patient guides manually without knowing what changed.',
+    failureModePrevented: 'Clinicians forced to compare long patient guides line by line without knowing what changed.',
   },
   {
     id: 'ratcheting-tests',
     step: '05',
-    label: '4,000+ tests (per-suite guard)',
+    label: '4,000+ automated tests',
     ownerType: 'auto',
     tabOwnerLabel: 'Automated',
     ownerLabel: 'Automated check',
-    rule: 'Over 4,000 automated tests across four suites run before upload. Any failure or drop in any suite count blocks the upload.',
-    failureModePrevented: 'Coding agents deleting tests or silently dropping a test suite to force a green build.',
+    rule: 'Over 4,000 automated tests run before any update can be uploaded. If any test fails—or if a group of tests shrinks—the upload is blocked.',
+    failureModePrevented: 'Coding agents quietly deleting tests to force a passing build.',
   },
   {
     id: 'separated-release',
@@ -98,7 +98,6 @@ export default function SafetyGatesDiagram() {
 
   return (
     <section className="diagram-box" aria-labelledby="safety-gates-heading">
-      <p className="eyebrow">Interactive architecture · NDA-safe schematic</p>
       <h2 id="safety-gates-heading" className="diagram-heading">
         Six controls between an edit and a patient
       </h2>

@@ -56,13 +56,13 @@ export const GET: APIRoute = async () => {
     `Collaborators: ${HOW_I_BUILD.execSummary.collaborators}`,
     `Bottom Line: ${HOW_I_BUILD.execSummary.bottomLine}`,
     '',
-    '## The Five-Step Operating Loop',
+    '## My five-step workflow',
     ...HOW_I_BUILD.operatingLoop.map((step, i) => `${i + 1}. **${step.label}:** ${step.detail}`),
     '',
-    '## If a Rule Matters and a Machine Can Check It, It Should Be a Check',
+    '## Turning important rules into automated checks',
     ...HOW_I_BUILD.checkMechanisms.map((item) => `- **${item.label}:** ${item.detail}`),
     '',
-    '## The Visibility Test',
+    '## Where my work stops and engineering takes over',
     ...HOW_I_BUILD.visibilityTest.flatMap((p) => [p, '']),
     HOW_I_BUILD.harnessNote,
     '',
@@ -77,7 +77,7 @@ export const GET: APIRoute = async () => {
       `## ${item.data.title} — ${item.data.subtitle}`,
       `Role: ${item.data.role}`,
       item.data.summary,
-      `Evidence: ${item.data.evidence}`,
+      ...(item.data.evidence ? [`Evidence: ${item.data.evidence}`] : []),
       ''
     );
   }

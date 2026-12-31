@@ -1,28 +1,31 @@
 ---
-title: "Culture & Patient Experience Without a Formal Mandate"
-shortTitle: "Culture & Patient Experience"
+title: "Improving patient experience through team culture"
+shortTitle: "Patient experience & team culture"
 status: published
 ndaChecked: true
-order: 4
-organization: "Aleris"
-period: "2023–present"
+order: 2
+organization: "Aleris Sweden"
+period: "2026–present"
 role: "Principal Designer (co-designer)"
-scope: "Co-designed a self-instructing team workshop format on how clinical staff meet patients and each other, piloted across clinics and pulled into HR training and clinic leadership priorities."
+scope: "Self-instructing clinic workshop series on patient encounters and team culture, piloted with ~130 staff and managers."
 collaborators: "Internal co-designer, care unit manager, business area manager, ~130 piloted clinic staff and managers, HR, multi-specialty clinic leadership team"
 bottomLine: "Designed tactile, self-instructing workshops strictly under 50 minutes so teams could run them inside existing recurring workplace meetings. Manager word-of-mouth pulled the format into HR training and clinic leadership priorities."
 summary: "Co-designed self-instructing team workshops under a 50-minute constraint to fit recurring clinic meetings, scaling through manager word-of-mouth into HR training and clinic leadership priorities."
-signals:
-  - "Service Design"
-  - "Constraint-Led Format"
-  - "Pull-Based Adoption"
-  - "Clinical Operations"
+plate:
+  srcBase: "/images/cases/culture-workshop-cards"
+  alt: "Printed workshop cards fanned out on a wooden table next to a dark teal box reading En workshop om internkultur. The top Swedish card reads Jag mår bra av tydliga prioriteringar."
+  caption: "Printed card deck used inside 50-minute clinic meetings. The top card translates to: “I work best with clear priorities.”"
+  width: 960
+  height: 1280
+  orientation: portrait
+  beforeHeading: "What we built"
 ---
 
-## The Surface Request
+## How it started
 
-Managers in one business area wanted to improve patient experience and customer satisfaction scores. A manager asked a colleague for help; because I had worked with team culture and practical ways of working before, I proposed that the three of us co-create a format grounded in real clinic constraints.
+Managers in one business area wanted to improve patient experience and satisfaction scores. A manager asked a colleague for help. Since I had worked with team culture and practical ways of working before, I proposed that the three of us co-create a format built for real clinic constraints.
 
-## The Strings Followed & Root Cause
+## Root cause
 
 Looking closely at what kept patient experience uneven across clinics exposed a practical gap:
 
@@ -30,23 +33,23 @@ Looking closely at what kept patient experience uneven across clinics exposed a 
 - Without shared team habits, how patients were met depended heavily on individual routines and how busy a shift felt.
 - Earlier initiatives leaned on one-off talks, which rarely change daily behavior inside busy clinical units.
 
-The root cause was the lack of a tactile, participatory format where every member of a clinical team could speak and build shared norms together without adding calendar load or depending on outside facilitators.
+Teams lacked a hands-on workshop format where everyone could speak and agree on shared habits together. It also had to work without adding new meetings or relying on outside facilitators.
 
-## The Messy Middle & Trade-Offs
+## Constraints and trade-offs
 
 The main design move came from building strictly for real clinical time constraints rather than ideal workshop rooms.
 
-Every workshop had to be self-instructing and finish in under 50 minutes so teams could run it inside existing recurring workplace meetings (*APT / arbetsplatsträff*, the scheduled 50-minute staff meetings clinics already hold across the year for service and quality work). Fitting into an existing rhythm removed scheduling friction and eliminated the facilitator bottleneck.
+Every workshop had to be self-instructing and finish in under 50 minutes so teams could run it inside their existing recurring meetings (*APT / arbetsplatsträff*). Clinics already hold these 50-minute staff meetings across the year for service and quality work. Fitting into that rhythm removed scheduling friction and the need for outside facilitators.
 
 Replacing one-way presentations with concrete, tactile exercises gave quieter staff members equal room to name everyday friction and co-own team agreements. Rather than asking central leadership to mandate the workshops, we piloted them with real teams and let managers decide whether the format earned its 50 minutes.
 
-## The System Built & Pragmatic Evidence
+## What we built
 
 - A modular series of self-instructing team sessions (each under 50 minutes) covering how staff meet patients and how they support each other inside clinics.
 - A live pilot across roughly 130 colleagues and managers inside working clinical teams, with unit managers observing team dialogue and reporting concrete improvements back to peers.
-- An extension into clinic strategy: a multi-specialty clinic we had supported across signage, clinic naming, patient information, and wayfinding asked us to adapt the material into a half-day session for their biannual all-hands gathering and to help their management team set patient experience and service quality priorities.
+- A half-day adaptation for a multi-specialty clinic we had previously supported with signage, naming, wayfinding, and patient information. They used it for their biannual all-hands gathering and asked us to help their management team set service quality priorities.
 
-## What Changed
+## What changed
 
 A business-area manager shared the team results in other management forums without any central campaign. After managers from several units asked for the workshops, HR began incorporating the series into Aleris's general training material.
 

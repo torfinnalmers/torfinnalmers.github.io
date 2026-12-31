@@ -165,4 +165,24 @@ describe('Suite 1 — Schema, Content & Governance', () => {
       `Total installed lockfile packages (${totalInstalled}) exceed ceiling (${budget.maxTotalInstalledPackages}).`
     ).toBeLessThanOrEqual(budget.maxTotalInstalledPackages);
   });
+
+  it('verifies every published case plate has matching AVIF and WebP files in public/', () => {
+    const published = readCaseFiles().filter((f) => {
+      const parsed = CaseFrontmatterSchema.parse(f.data);
+      return isPublishableCase(parsed);
+    });
+
+    let plateCount = 0;
+    for (const entry of published) {
+      const parsed = CaseFrontmatterSchema.parse(entry.data);
+      if (!parsed.plate) continue;
+      plateCount += 1;
+      for (const ext of ['avif', 'webp']) {
+        const assetPath = path.join(root, 'public', `${parsed.plate.srcBase.replace(/^\//, '')}.${ext}`);
+        expect(fs.existsSync(assetPath), `Missing case image asset: ${path.relative(root, assetPath)}`).toBe(true);
+        expect(fs.statSync(assetPath).size, `Empty case image asset: ${path.relative(root, assetPath)}`).toBeGreaterThan(0);
+      }
+    }
+    expect(plateCount).toBeGreaterThanOrEqual(1);
+  });
 });

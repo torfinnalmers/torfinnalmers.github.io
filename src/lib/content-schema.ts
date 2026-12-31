@@ -7,6 +7,26 @@ import { z } from 'zod';
 export const PublicationStatusSchema = z.enum(['draft', 'review', 'published']);
 export type PublicationStatus = z.infer<typeof PublicationStatusSchema>;
 
+export const REQUIRED_CASE_HEADINGS = [
+  'How it started',
+  'Root cause',
+  'Constraints and trade-offs',
+  'What we built',
+  'What changed',
+] as const;
+
+export const CasePlateSchema = z.object({
+  srcBase: z.string().regex(/^\/images\/cases\/[a-z0-9-]+$/),
+  alt: z.string().min(15),
+  caption: z.string().min(10),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  orientation: z.enum(['portrait', 'landscape']).default('landscape'),
+  beforeHeading: z.enum(REQUIRED_CASE_HEADINGS).default('What we built'),
+});
+
+export type CasePlate = z.infer<typeof CasePlateSchema>;
+
 export const CaseFrontmatterSchema = z.object({
   title: z.string().min(5),
   shortTitle: z.string().min(3),
@@ -20,7 +40,7 @@ export const CaseFrontmatterSchema = z.object({
   collaborators: z.string().min(4),
   bottomLine: z.string().min(20),
   summary: z.string().min(20),
-  signals: z.array(z.string().min(2)).min(2),
+  plate: CasePlateSchema.optional(),
 });
 
 export type CaseFrontmatter = z.infer<typeof CaseFrontmatterSchema>;
@@ -31,7 +51,7 @@ export const EarlierWorkSchema = z.object({
   order: z.number().int().positive(),
   role: z.string().min(4),
   summary: z.string().min(20),
-  evidence: z.string().min(10),
+  evidence: z.string().min(10).optional(),
 });
 
 export type EarlierWorkItem = z.infer<typeof EarlierWorkSchema>;
@@ -84,12 +104,4 @@ export const BANNED_AI_SLOP_TERMS = [
   'synergy',
   'revolutionary',
   'unleash',
-] as const;
-
-export const REQUIRED_CASE_HEADINGS = [
-  'The Surface Request',
-  'The Strings Followed & Root Cause',
-  'The Messy Middle & Trade-Offs',
-  'The System Built & Pragmatic Evidence',
-  'What Changed',
 ] as const;

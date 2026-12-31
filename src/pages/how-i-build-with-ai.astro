@@ -1,8 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExecSummary from '../components/ui/ExecSummary.astro';
-import AiHarnessVisuals from '../components/diagrams/AiHarnessVisuals';
-import { HOW_I_BUILD, SITE } from '../lib/site-data';
+import {
+  ClosedVocabCallout,
+  SessionsBarChart,
+  VisibilityTestMatrix,
+} from '../components/diagrams/AiHarnessVisuals';
+import { CONTACT_INVITE, HOW_I_BUILD, SITE } from '../lib/site-data';
 import { articleJsonLd } from '../lib/structured-data';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -10,7 +14,7 @@ const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\
 ---
 
 <BaseLayout
-  title={`How I Build With AI — ${SITE.name}`}
+  title={`How I build with AI — ${SITE.name}`}
   description="How Torfinn Almers directs AI coding agents with written briefs, closed schemas, fail-first automated checks, and clear human/engineering boundaries."
   ogType="article"
   jsonLd={articleJsonLd(siteOrigin, {
@@ -19,7 +23,6 @@ const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\
     path: `${base}/how-i-build-with-ai/`,
   })}
 >
-  <p class="eyebrow"><a href={`${base}/`}>← All work</a> · Operating loop</p>
   <div class="prose">
     <h1>{HOW_I_BUILD.title}</h1>
     <p class="lead">{HOW_I_BUILD.lead}</p>
@@ -32,10 +35,8 @@ const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\
     bottomLine={HOW_I_BUILD.execSummary.bottomLine}
   />
 
-  <AiHarnessVisuals client:idle />
-
   <div class="prose">
-    <h2>The five-step operating loop</h2>
+    <h2>My five-step workflow</h2>
     <ol>
       {HOW_I_BUILD.operatingLoop.map((step) => (
         <li>
@@ -43,8 +44,12 @@ const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\
         </li>
       ))}
     </ol>
+  </div>
 
-    <h2>If a rule matters and a machine can check it, it should be a check</h2>
+  <SessionsBarChart />
+
+  <div class="prose">
+    <h2>Turning important rules into automated checks</h2>
     <ul>
       {HOW_I_BUILD.checkMechanisms.map((item) => (
         <li>
@@ -52,16 +57,37 @@ const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\
         </li>
       ))}
     </ul>
+  </div>
 
-    <h2>The Visibility Test (avoiding comprehension debt &amp; responsibility gaps)</h2>
+  <ClosedVocabCallout />
+
+  <div class="prose">
+    <h2>Where my work stops and engineering takes over</h2>
     {HOW_I_BUILD.visibilityTest.map((paragraph) => (
       <p>{paragraph}</p>
     ))}
+  </div>
 
-    <h2>This site runs on the same harness</h2>
+  <VisibilityTestMatrix client:idle />
+
+  <div class="prose">
+    <h2>This site was built the same way</h2>
     <p>
-      {HOW_I_BUILD.harnessNote} Inspect the live tokens and primitives on{' '}
-      <a href={`${base}/system/`}>/system</a>.
+      {HOW_I_BUILD.harnessNote} You can inspect the live tokens and primitives on{' '}
+      <a href={`${base}/system/`}>/system</a>, read the plain-text AI summaries at{' '}
+      <a href={`${base}/llms.txt`}>/llms.txt</a> and{' '}
+      <a href={`${base}/llms-full.txt`}>/llms-full.txt</a>, or browse the rules and test suites in the{' '}
+      <a href={SITE.links.portfolioRepo}>public GitHub repository</a>.
     </p>
   </div>
+
+  <p class="case-ama">
+    {CONTACT_INVITE.aiPrompt}{' '}
+    <a
+      href={`mailto:${SITE.links.email}?subject=${encodeURIComponent(CONTACT_INVITE.aiEmailSubject)}`}
+      data-umami-event="ai-ama-email"
+    >
+      {CONTACT_INVITE.caseLinkLabel}
+    </a>.
+  </p>
 </BaseLayout>

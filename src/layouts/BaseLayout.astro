@@ -47,7 +47,7 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim() || '';
 
 const navLinks = [
   { href: `${base}/`, label: 'Work' },
-  { href: `${base}/how-i-build-with-ai/`, label: 'How I Build With AI' },
+  { href: `${base}/how-i-build-with-ai/`, label: 'How I build with AI' },
   { href: `${base}/about/`, label: 'About' },
 ];
 ---
@@ -148,14 +148,11 @@ const navLinks = [
         <span>
           {SITE.name} · {SITE.role} · {SITE.location}
         </span>
-        <span class="footer-links">
-          <a href={SITE.links.linkedin} data-umami-event="footer-linkedin">LinkedIn</a> ·
-          <a href={SITE.links.github} data-umami-event="footer-github">GitHub</a> ·
-          <a href={`mailto:${SITE.links.email}`} data-umami-event="footer-email">Email</a> ·
-          <a href={`${base}/system/`} data-umami-event="footer-system">/system</a> ·
-          <a href={`${base}/llms.txt`} data-umami-event="footer-llms">/llms.txt</a> ·
-          <a href={`${base}/llms-full.txt`} data-umami-event="footer-llms-full">/llms-full.txt</a>
-        </span>
+        <ul class="footer-links" aria-label="Footer links">
+          <li><a href={SITE.links.linkedin} data-umami-event="footer-linkedin">LinkedIn</a></li>
+          <li><a href={SITE.links.github} data-umami-event="footer-github">GitHub</a></li>
+          <li><a href={`mailto:${SITE.links.email}`} data-umami-event="footer-email">{SITE.links.email}</a></li>
+        </ul>
       </div>
     </footer>
   </body>

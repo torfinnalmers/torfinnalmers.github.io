@@ -20,6 +20,7 @@ const root = process.cwd();
 const baselinesPath = path.join(root, 'tests', 'suite-baselines.json');
 const updateBaselines = process.argv.includes('--update-baselines');
 const allowDecrease = process.argv.includes('--allow-decrease');
+const ciStrictMode = process.argv.includes('--ci') || (process.env.CI === 'true' && !updateBaselines);
 
 function runVitest(file: string): { passed: number; failed: number; ok: boolean } {
   const reportFile = path.join(root, '.vitest-report.json');
@@ -133,14 +134,29 @@ if (hasError) {
   process.exit(1);
 }
 
-// Automatically ratchet baselines upward when new tests are added
+// Automatically ratchet baselines upward locally; fail loudly in CI so ratchets are always committed
 const updated = { ...baselines };
 let ratcheted = false;
+const unratchetedInCi: string[] = [];
 for (const [k, v] of Object.entries(counts)) {
-  if (v > (updated[k] ?? 0) || (updateBaselines && allowDecrease)) {
+  if (v > (updated[k] ?? 0)) {
+    if (ciStrictMode) {
+      unratchetedInCi.push(`${k}: passed ${v} > committed baseline ${updated[k] ?? 0}`);
+    } else {
+      updated[k] = v;
+      ratcheted = true;
+    }
+  } else if (updateBaselines && allowDecrease && v !== updated[k]) {
     updated[k] = v;
     ratcheted = true;
   }
+}
+
+if (unratchetedInCi.length > 0) {
+  console.error(
+    `\nCI RATCHET BLOCK: new tests are passing without updated tests/suite-baselines.json:\n  - ${unratchetedInCi.join('\n  - ')}\nRun "npm run verify:update-baselines" locally and commit tests/suite-baselines.json.\n`
+  );
+  process.exit(1);
 }
 
 if (ratcheted) {

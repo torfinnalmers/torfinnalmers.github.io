@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Core Pages',
     `- [Home](${rootUrl}/): Overview, selected case studies, and earlier product work.`,
-    `- [How I Build With AI](${rootUrl}/how-i-build-with-ai/): Operating loop (142 sessions), fail-first checks, closed schemas, and the Visibility Test.`,
+    `- [How I build with AI](${rootUrl}/how-i-build-with-ai/): Five-step workflow, automated checks, content rules, and ownership boundaries.`,
     `- [About](${rootUrl}/about/): Background, working principles, timeline, languages, and contact details.`,
     `- [Design System](${rootUrl}/system/): Live W3C design tokens, WCAG 2.2 AA contrast table, and UI primitives.`,
     `- [Full Plain-Text Portfolio](${rootUrl}/llms-full.txt): Complete plain-text version of all published case studies, AI operating loop, and background.`,
@@ -38,7 +38,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Selected Earlier Product Work',
     ...earlierWork.map(
-      (item) => `- **${item.data.title}** (${item.data.role}): ${item.data.evidence}`
+      (item) => `- **${item.data.title}** (${item.data.role}): ${item.data.evidence ?? item.data.summary}`
     ),
     '',
   ];

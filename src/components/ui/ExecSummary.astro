@@ -9,8 +9,8 @@ interface Props {
 const { role, scope, collaborators, bottomLine } = Astro.props;
 ---
 
-<section class="exec-summary" aria-label="Executive summary">
-  <p class="eyebrow">Executive Summary</p>
+<section class="exec-summary" aria-label="At a glance">
+  <p class="eyebrow">At a glance</p>
   <dl>
     <div>
       <dt>Role</dt>
@@ -25,7 +25,7 @@ const { role, scope, collaborators, bottomLine } = Astro.props;
       <dd>{collaborators}</dd>
     </div>
     <div>
-      <dt>Bottom Line</dt>
+      <dt>Bottom line</dt>
       <dd>{bottomLine}</dd>
     </div>
   </dl>

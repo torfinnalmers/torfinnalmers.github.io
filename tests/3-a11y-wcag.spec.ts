@@ -51,13 +51,23 @@ for (const route of ROUTES) {
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('a.skip-link')).toHaveAttribute('href', '#main-content');
 
-      const metrics = await page.evaluate(() => {
+      const metrics = await page.evaluate((isMobile) => {
         const bodyFontPx = parseFloat(getComputedStyle(document.body).fontSize);
         const overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth;
-        return { bodyFontPx, overflow };
-      });
+        const smallTargets: string[] = [];
+        if (isMobile) {
+          for (const el of document.querySelectorAll('.site-nav a, .contact-links a, .footer-links a, .tap-link')) {
+            const rect = el.getBoundingClientRect();
+            if (rect.height < 44) {
+              smallTargets.push(`${el.textContent?.trim() || 'link'}: ${Math.round(rect.height)}px`);
+            }
+          }
+        }
+        return { bodyFontPx, overflow, smallTargets };
+      }, vp.name === 'mobile');
       expect(metrics.bodyFontPx).toBeGreaterThanOrEqual(16);
       expect(metrics.overflow, `Horizontal overflow detected on ${route} (${vp.name})`).toBe(false);
+      expect(metrics.smallTargets, `Tap targets under 44px on ${route} (${vp.name})`).toEqual([]);
 
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookCoverGlyph from '../components/ui/BookCoverGlyph.astro';
 import { isPublishableCase } from '../lib/content-schema';
-import { SITE } from '../lib/site-data';
+import { CONTACT_INVITE, HOME_AI_BAND, SITE } from '../lib/site-data';
 import { personJsonLd, websiteJsonLd } from '../lib/structured-data';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -17,43 +17,64 @@ const earlierWork = (await getCollection('earlierWork')).sort(
   (a, b) => a.data.order - b.data.order
 );
 
-const bookThemeBySlug: Record<string, { cloth: string; vol: string }> = {
-  'patient-information-ai-editorial': { cloth: 'book-cover--pine', vol: 'Vol. 01' },
-  'ai-readable-brand-system': { cloth: 'book-cover--chestnut', vol: 'Vol. 02' },
-  'nordic-web-strategy-ia': { cloth: 'book-cover--indigo', vol: 'Vol. 03' },
-  'culture-and-patient-experience': { cloth: 'book-cover--moss', vol: 'Vol. 04' },
+const bookThemeBySlug: Record<string, string> = {
+  'patient-information-ai-editorial': 'book-cover--pine',
+  'culture-and-patient-experience': 'book-cover--moss',
+  'ai-readable-brand-system': 'book-cover--chestnut',
+  'nordic-web-strategy-ia': 'book-cover--indigo',
 };
 ---
 
 <BaseLayout
-  title={`${SITE.name} — ${SITE.role} · Systems & AI`}
+  title={`${SITE.name} — ${SITE.role}`}
   description={SITE.metaDescription}
   jsonLd={[personJsonLd(siteOrigin), websiteJsonLd(siteOrigin)]}
 >
-  <section class="prose" aria-labelledby="hero-heading">
-    <p class="eyebrow">{SITE.role} · {SITE.region}</p>
-    <h1 id="hero-heading">{SITE.thesis}</h1>
-    <p class="lead">{SITE.heroLead}</p>
-    <ul class="contact-links" aria-label="Profile and contact links">
-      <li><a href={SITE.links.linkedin} data-umami-event="hero-linkedin">LinkedIn</a></li>
-      <li><a href={SITE.links.github} data-umami-event="hero-github">GitHub</a></li>
-      <li><a href={`mailto:${SITE.links.email}`} data-umami-event="hero-email">Email</a></li>
-    </ul>
+  <section class="home-hero" aria-labelledby="hero-heading">
+    <div class="prose home-hero-copy">
+      <p class="eyebrow">{SITE.role} · {SITE.location}</p>
+      <h1 id="hero-heading">{SITE.thesis}</h1>
+      <p class="lead">{SITE.heroLead}</p>
+      <p class="hero-invite">{SITE.heroInvite}</p>
+      <div class="hero-actions">
+        <a
+          class="btn btn-primary"
+          href={`mailto:${SITE.links.email}?subject=${encodeURIComponent(CONTACT_INVITE.emailSubject)}`}
+          data-umami-event="hero-email-cta"
+        >
+          {CONTACT_INVITE.ctaLabel}
+        </a>
+        <span class="contact-email-text mono">{SITE.links.email}</span>
+      </div>
+      <ul class="contact-links" aria-label="Profile links">
+        <li><a href={SITE.links.linkedin} data-umami-event="hero-linkedin">LinkedIn</a></li>
+        <li><a href={SITE.links.github} data-umami-event="hero-github">GitHub</a></li>
+      </ul>
+    </div>
+    <picture class="home-hero-portrait">
+      <source srcset={`${base}/images/torfinn-portrait-1x1.avif`} type="image/avif" />
+      <img
+        src={`${base}/images/torfinn-portrait-1x1.webp`}
+        alt="Portrait of Torfinn Almers"
+        width="600"
+        height="600"
+        class="plate-photo"
+        decoding="async"
+      />
+    </picture>
   </section>
 
   <section aria-labelledby="cases-heading">
     <h2 id="cases-heading">Selected case studies</h2>
     <div class="book-grid">
       {publishedCases.map((entry, idx) => {
-        const cover = bookThemeBySlug[entry.id] ?? {
-          cloth: 'book-cover--pine',
-          vol: `Vol. 0${idx + 1}`,
-        };
+        const cloth = bookThemeBySlug[entry.id] ?? 'book-cover--pine';
+        const vol = `Vol. 0${idx + 1}`;
         return (
-          <article class={`book-cover ${cover.cloth}`}>
+          <article class={`book-cover ${cloth}`}>
             <div class="book-cover-top">
               <div>
-                <p class="book-vol">{cover.vol} · {entry.data.period}</p>
+                <p class="book-vol">{vol} · {entry.data.period}</p>
                 <p class="book-org">{entry.data.organization}</p>
               </div>
               <BookCoverGlyph slug={entry.id} />
@@ -69,11 +90,6 @@ const bookThemeBySlug: Record<string, { cloth: string; vol: string }> = {
                 </a>
               </h3>
               <p class="book-summary">{entry.data.summary}</p>
-              <ul class="book-tags" aria-label="Key signals">
-                {entry.data.signals.map((signal) => (
-                  <li class="book-tag">{signal}</li>
-                ))}
-              </ul>
             </div>
           </article>
         );
@@ -84,12 +100,11 @@ const bookThemeBySlug: Record<string, { cloth: string; vol: string }> = {
   <section aria-labelledby="ai-meta-heading">
     <div class="feature-band">
       <div class="feature-band-copy">
-        <p class="feature-band-eyebrow">Operating loop · Agent harness &amp; engineering boundaries</p>
         <h2 id="ai-meta-heading" class="feature-band-title">
-          I don’t read code—I direct AI coding agents with rules, schemas, and fail-first checks.
+          {HOME_AI_BAND.title}
         </h2>
         <p class="feature-band-lead">
-          Measured across 142 sessions, governed by closed vocabularies, word-budgeted instruction files, per-suite ratcheting test counts, and the Visibility Test. This site runs on the same four-suite harness.
+          {HOME_AI_BAND.lead}
         </p>
       </div>
       <a
@@ -97,23 +112,45 @@ const bookThemeBySlug: Record<string, { cloth: string; vol: string }> = {
         href={`${base}/how-i-build-with-ai/`}
         data-umami-event="open-ai-harness"
       >
-        How I build with AI →
+        {HOME_AI_BAND.ctaLabel}
       </a>
     </div>
   </section>
 
-  <section aria-labelledby="earlier-heading">
+  <section class="prose" aria-labelledby="earlier-heading">
     <h2 id="earlier-heading">Selected earlier product work</h2>
-    <div class="card-grid two-col-grid">
+    <ul class="earlier-list">
       {earlierWork.map((item) => (
-        <article class="card">
-          <p class="card-meta">{item.data.role}</p>
-          <h3 class="card-title">{item.data.title}</h3>
-          <p class="card-subtitle">{item.data.subtitle}</p>
-          <p class="card-body">{item.data.summary}</p>
-          <p class="card-evidence"><strong>Evidence:</strong> {item.data.evidence}</p>
-        </article>
+        <li class="earlier-item">
+          <p class="earlier-meta mono">{item.data.role}</p>
+          <h3 class="earlier-title">{item.data.title}</h3>
+          <p class="earlier-subtitle">{item.data.subtitle}</p>
+          <p class="earlier-summary">{item.data.summary}</p>
+          {item.data.evidence && (
+            <p class="earlier-evidence mono">{item.data.evidence}</p>
+          )}
+        </li>
       ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="fika-heading">
+    <div class="card fika-card fika-card--compact">
+      <div class="fika-body">
+        <h2 id="fika-heading" class="fika-heading">{CONTACT_INVITE.heading}</h2>
+        <p class="fika-lead">{CONTACT_INVITE.lead}</p>
+        <div class="fika-actions">
+          <a
+            class="btn btn-primary"
+            href={`mailto:${SITE.links.email}?subject=${encodeURIComponent(CONTACT_INVITE.emailSubject)}`}
+            data-umami-event="fika-email"
+          >
+            {CONTACT_INVITE.ctaLabel}
+          </a>
+          <span class="contact-email-text mono">{SITE.links.email}</span>
+          <a class="tap-link" href={SITE.links.linkedin} data-umami-event="fika-linkedin">Message on LinkedIn</a>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

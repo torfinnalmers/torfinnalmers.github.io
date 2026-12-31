@@ -1,8 +1,8 @@
 {
   "title": "Doctrin Flow & Flow Admin",
-  "subtitle": "0-to-1 Healthtech Platform & B2B Configuration",
+  "subtitle": "Early-stage healthtech platform and B2B configuration",
   "order": 1,
-  "role": "Lead Product Designer (5 -> 50+ team)",
-  "summary": "Led product discovery and UX from prototype to certified platform launch bridging digital consultations with physical clinics, then led the self-service B2B business configuration tool using cascading inherited rules and local overrides.",
+  "role": "Lead Product Designer (team grew from 5 to 50+)",
+  "summary": "Led product discovery and UX from early prototype to certified launch, connecting digital consultations with physical clinics. Later led the self-service B2B tool that lets healthcare groups set shared rules while allowing local clinics to adjust them.",
   "evidence": "At the time, Doctrin's published figures reported 400,000 patient cases/year, 30% caregiver time savings, and 96% doctor / 92% patient recommendation."
 }

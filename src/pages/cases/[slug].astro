@@ -6,7 +6,8 @@ import SafetyGatesDiagram from '../../components/diagrams/SafetyGatesDiagram';
 import BrandFanOutDiagram from '../../components/diagrams/BrandFanOutDiagram';
 import NordicAlignmentMap from '../../components/diagrams/NordicAlignmentMap';
 import AptAdoptionLadder from '../../components/diagrams/AptAdoptionLadder';
-import { isPublishableCase } from '../../lib/content-schema';
+import { isPublishableCase, REQUIRED_CASE_HEADINGS } from '../../lib/content-schema';
+import { CONTACT_INVITE, SITE } from '../../lib/site-data';
 import { articleJsonLd } from '../../lib/structured-data';
 
 export async function getStaticPaths() {
@@ -34,6 +35,69 @@ const { entry, nextCase } = Astro.props;
 const { Content } = await render(entry);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\/$/, '');
+
+const slugifyHeading = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+
+const sectionLinks = REQUIRED_CASE_HEADINGS.map((heading) => ({
+  label: heading,
+  href: `#${slugifyHeading(heading)}`,
+}));
+
+// Cases 1 & 2 place their system diagram directly after "What we built" (before "What changed").
+// Cases 3 & 4 place their full-arc diagram after "What changed".
+const MID_DIAGRAM_SLUGS = new Set([
+  'patient-information-ai-editorial',
+  'ai-readable-brand-system',
+]);
+
+type CaseSegment =
+  | { kind: 'html'; html: string }
+  | { kind: 'plate' }
+  | { kind: 'mid-diagram' };
+
+const rawHtml = entry.rendered?.html ?? '';
+const markers: Array<{ index: number; kind: 'plate' | 'mid-diagram' }> = [];
+
+if (entry.data.plate) {
+  const plateHeadingId = slugifyHeading(entry.data.plate.beforeHeading);
+  const plateMatch = rawHtml.match(new RegExp(`<h2\\b[^>]*id="${plateHeadingId}"[^>]*>`, 'i'));
+  if (plateMatch?.index !== undefined && plateMatch.index > 0) {
+    markers.push({ index: plateMatch.index, kind: 'plate' });
+  }
+}
+
+if (MID_DIAGRAM_SLUGS.has(entry.id)) {
+  const diagramMatch = rawHtml.match(/<h2\b[^>]*id="what-changed"[^>]*>/i);
+  if (diagramMatch?.index !== undefined && diagramMatch.index > 0) {
+    markers.push({ index: diagramMatch.index, kind: 'mid-diagram' });
+  }
+}
+
+markers.sort((a, b) => a.index - b.index);
+
+const segments: CaseSegment[] = [];
+if (markers.length > 0) {
+  let cursor = 0;
+  for (const marker of markers) {
+    if (marker.index > cursor) {
+      segments.push({ kind: 'html', html: rawHtml.slice(cursor, marker.index) });
+    }
+    segments.push({ kind: marker.kind });
+    cursor = marker.index;
+  }
+  if (cursor < rawHtml.length) {
+    segments.push({ kind: 'html', html: rawHtml.slice(cursor) });
+  }
+}
+
+const hasMidDiagram = markers.some((m) => m.kind === 'mid-diagram');
+const hasInlinePlate = markers.some((m) => m.kind === 'plate');
+const plate = entry.data.plate;
 ---
 
 <BaseLayout
@@ -54,11 +118,6 @@ const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\
     <header class="prose">
       <h1>{entry.data.title}</h1>
       <p class="lead">{entry.data.summary}</p>
-      <ul class="tag-list" aria-label="Case signals">
-        {entry.data.signals.map((signal) => (
-          <li class="tag">{signal}</li>
-        ))}
-      </ul>
     </header>
 
     <ExecSummary
@@ -68,15 +127,99 @@ const siteOrigin = (Astro.site?.toString() || 'https://torfinn.work').replace(/\
       bottomLine={entry.data.bottomLine}
     />
 
-    {entry.id === 'patient-information-ai-editorial' && <SafetyGatesDiagram client:idle />}
-    {entry.id === 'ai-readable-brand-system' && <BrandFanOutDiagram client:idle />}
-    {entry.id === 'nordic-web-strategy-ia' && <NordicAlignmentMap client:idle />}
-    {entry.id === 'culture-and-patient-experience' && <AptAdoptionLadder client:idle />}
+    <nav class="case-toc" aria-label="On this page">
+      <span class="case-toc-label">Sections:</span>
+      <ul class="case-toc-list">
+        {sectionLinks.map((section) => (
+          <li>
+            <a href={section.href}>{section.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
-    <div class="prose">
-      <Content />
-    </div>
+    {segments.length > 0 ? (
+      <>
+        {segments.map((seg) => {
+          if (seg.kind === 'html') {
+            return <div class="prose" set:html={seg.html} />;
+          }
+          if (seg.kind === 'plate' && plate) {
+            return (
+              <figure class={`plate-figure case-plate case-plate--${plate.orientation}`}>
+                <picture>
+                  <source srcset={`${base}${plate.srcBase}.avif`} type="image/avif" />
+                  <img
+                    src={`${base}${plate.srcBase}.webp`}
+                    alt={plate.alt}
+                    width={plate.width}
+                    height={plate.height}
+                    class="plate-photo"
+                    decoding="async"
+                  />
+                </picture>
+                <figcaption class="plate-caption">{plate.caption}</figcaption>
+              </figure>
+            );
+          }
+          if (seg.kind === 'mid-diagram') {
+            return (
+              <>
+                {entry.id === 'patient-information-ai-editorial' && <SafetyGatesDiagram client:idle />}
+                {entry.id === 'ai-readable-brand-system' && <BrandFanOutDiagram client:idle />}
+              </>
+            );
+          }
+          return null;
+        })}
+        {!hasMidDiagram && (
+          <>
+            {entry.id === 'patient-information-ai-editorial' && <SafetyGatesDiagram client:idle />}
+            {entry.id === 'ai-readable-brand-system' && <BrandFanOutDiagram client:idle />}
+            {entry.id === 'nordic-web-strategy-ia' && <NordicAlignmentMap client:idle />}
+            {entry.id === 'culture-and-patient-experience' && <AptAdoptionLadder client:idle />}
+          </>
+        )}
+      </>
+    ) : (
+      <>
+        <div class="prose">
+          <Content />
+        </div>
+        {plate && !hasInlinePlate && (
+          <figure class={`plate-figure case-plate case-plate--${plate.orientation}`}>
+            <picture>
+              <source srcset={`${base}${plate.srcBase}.avif`} type="image/avif" />
+              <img
+                src={`${base}${plate.srcBase}.webp`}
+                alt={plate.alt}
+                width={plate.width}
+                height={plate.height}
+                class="plate-photo"
+                decoding="async"
+              />
+            </picture>
+            <figcaption class="plate-caption">{plate.caption}</figcaption>
+          </figure>
+        )}
+        {entry.id === 'patient-information-ai-editorial' && <SafetyGatesDiagram client:idle />}
+        {entry.id === 'ai-readable-brand-system' && <BrandFanOutDiagram client:idle />}
+        {entry.id === 'nordic-web-strategy-ia' && <NordicAlignmentMap client:idle />}
+        {entry.id === 'culture-and-patient-experience' && <AptAdoptionLadder client:idle />}
+      </>
+    )}
   </article>
+
+  <p class="case-ama">
+    {CONTACT_INVITE.casePrompt}{' '}
+    <a
+      href={`mailto:${SITE.links.email}?subject=${encodeURIComponent(`Question about: ${entry.data.shortTitle}`)}`}
+      data-umami-event="case-ama-email"
+      data-umami-event-case={entry.id}
+    >
+      {CONTACT_INVITE.caseLinkLabel}
+    </a>.
+  </p>
 
   <nav class="case-footer-nav" aria-label="Case navigation">
     <a href={`${base}/`}>← Back to all work</a>

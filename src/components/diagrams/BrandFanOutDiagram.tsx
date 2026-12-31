@@ -21,18 +21,18 @@ const FAN_OUT_TARGETS: FanOutTarget[] = [
   {
     id: 'tokens-data',
     step: '02',
-    label: 'Tokens as data',
+    label: 'Design values as data',
     consumer: 'Product & front-end teams',
-    format: 'JSON & CSS variables',
-    detail: 'Exact color values, contrast-verified pairs, spacing, and type scales compiled from one file so neither engineers nor coding agents guess hex codes.',
+    format: 'Machine-readable values',
+    detail: 'Exact colors, contrast-verified pairs, spacing, and type sizes built from one file so teams and AI tools look up exact values instead of guessing.',
   },
   {
     id: 'ai-index',
     step: '03',
     label: 'Plain-text AI index',
     consumer: 'Internal LLMs & agents',
-    format: 'Clean text manifest',
-    detail: 'Points language models directly to binding rules and clean text pages without scraping navigation, layout chrome, or outdated PDFs.',
+    format: 'Clean text index',
+    detail: 'Points language models directly to binding rules and clean text pages without having to read past menus, page layout, or outdated PDFs.',
   },
   {
     id: 'local-packages',
@@ -68,12 +68,11 @@ export default function BrandFanOutDiagram() {
 
   return (
     <section className="diagram-box" aria-labelledby="brand-diagram-heading">
-      <p className="eyebrow">Interactive architecture · Single source &amp; AI safety rule</p>
       <h2 id="brand-diagram-heading" className="diagram-heading">
-        One English source, four outputs—and one sender-dependent rule
+        One English source, four outputs
       </h2>
       <p className="diagram-intro">
-        Select an output to see how one central source compiles for both humans and models. Below it sits the sharpest rule tension we found in practice.
+        Select an output to see how one English source compiles for both humans and language models.
       </p>
 
       <div className="fused-tabs fused-tabs--four" role="tablist" aria-label="Compiled brand system outputs">

@@ -24,7 +24,7 @@ const RUNGS: AdoptionRung[] = [
     label: 'Live clinical pilot',
     metric: '~130 staff & managers',
     detail: 'Run directly inside working clinical teams. Tactile, structured exercises gave quieter staff equal room to surface daily friction and co-own shared norms.',
-    signal: 'Unit managers observed immediate shifts in team dialogue.',
+    signal: 'Unit managers reported more open team conversations and recommended the format to peers.',
   },
   {
     id: 'hr-pull',
@@ -68,12 +68,11 @@ export default function AptAdoptionLadder() {
 
   return (
     <section className="diagram-box" aria-labelledby="apt-diagram-heading">
-      <p className="eyebrow">Interactive architecture · Constraint-led service design</p>
       <h2 id="apt-diagram-heading" className="diagram-heading">
-        50-minute meeting constraint → pull-based adoption ladder
+        How a 50-minute clinic format spread across Aleris
       </h2>
       <p className="diagram-intro">
-        Why lectures stalled, why the 50-minute self-instructing constraint unlocked clinical adoption, and how word-of-mouth scaled it.
+        Why one-off talks stalled, why the 50-minute constraint made clinic workshops practical, and how word-of-mouth spread them.
       </p>
 
       <div className="slip-grid slip-grid--compact">
@@ -82,7 +81,7 @@ export default function AptAdoptionLadder() {
             <span aria-hidden="true">◇</span> Why lectures failed
           </p>
           <p className="slip-note">
-            One-way talks compete with clinical calendars, rely on outside facilitators, and rarely change daily habits under shift load.
+            Lectures and presentations are one way and rely on facilitators. More generic or inspirational material is harder to connect to the everyday context. Less time for conversations between staff on topics that matter to them.
           </p>
         </div>
         <div className="semantic-slip semantic-slip--valid">
@@ -90,7 +89,7 @@ export default function AptAdoptionLadder() {
             <span aria-hidden="true">○</span> The 50-minute APT rule
           </p>
           <p className="slip-note">
-            Self-instructing tactile exercises built to fit existing recurring clinic meetings (APT)—zero extra scheduling, every voice heard.
+            A box of cards for teams to use in their regular 50-minute staff meetings (APT). No additional meeting and facilitated by themselves. The cards and the format make sure that everyone gets heard. The team's playbook is documented and displayed on the wall in the lunchroom.
           </p>
         </div>
       </div>

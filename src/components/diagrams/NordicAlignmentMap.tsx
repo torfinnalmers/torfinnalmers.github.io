@@ -23,7 +23,7 @@ const STAGES: AlignmentStage[] = [
     glyph: '○',
     toneLabel: 'Starting signal',
     whatWeSaw: 'While leading design on the patient booking service, patients were struggling to get from finding the right care to booking an appointment.',
-    turningPoint: 'Learned an external agency had been briefed for a visual website refresh without digital guidelines or a UX audit.',
+    turningPoint: 'Heard a visual refresh of the public website was planned and reviewed the existing site structure.',
     carriedForward: 'Offered to review the web project before styling locked in structural flaws.',
   },
   {
@@ -41,14 +41,14 @@ const STAGES: AlignmentStage[] = [
   {
     id: 'champion',
     step: '03',
-    label: 'Peer champion (Norway)',
-    subtitle: 'Local trust over mandate',
+    label: 'Internal ambassadors',
+    subtitle: 'Right pace & local trust',
     chipVariant: 'clinical',
     glyph: '◇',
     toneLabel: 'Human turning point',
-    whatWeSaw: 'Top-down templates stalled across semi-autonomous country teams even with executive backing.',
-    turningPoint: 'Earned the trust of a respected local web lead in Norway who saw the value for their own market and backed the shared direction.',
-    carriedForward: 'Country teams stopped tripling effort and aligned voluntarily around one standard.',
+    whatWeSaw: 'Pushing one shared site shape early underestimated how strongly local country teams needed to see their own context reflected.',
+    turningPoint: 'Let adoption move at the right pace and gained the trust of internal ambassadors across country teams.',
+    carriedForward: 'Country teams adopted shared templates and set up recurring exchanges instead of tripling the work.',
   },
   {
     id: 'forum',
@@ -60,7 +60,7 @@ const STAGES: AlignmentStage[] = [
     toneLabel: 'Operating rhythm',
     whatWeSaw: 'One-off cross-market negotiations had no durable home once the initial launch wrapped.',
     turningPoint: 'Established a recurring Nordic web forum where Sweden, Norway, and Denmark coordinate improvements together.',
-    carriedForward: 'Patients cited the website noticeably less often as a problem in free-text quality survey replies.',
+    carriedForward: 'All three countries adopted the shared templates and now coordinate improvements in the forum.',
   },
   {
     id: 'platform',
@@ -72,7 +72,7 @@ const STAGES: AlignmentStage[] = [
     toneLabel: 'Next systems',
     whatWeSaw: 'Template work exposed the need for C-level brand positioning and structured, AI-ready content beyond a legacy enterprise CMS.',
     turningPoint: 'Co-led 3-country C-level positioning interviews and explored a structured-content platform with technical leadership.',
-    carriedForward: 'Even after the CMS migration paused, the structured-content model went straight into Patient Information and the AI-Readable Brand System.',
+    carriedForward: 'The structured-content model went straight into Patient Information and the AI-Readable Brand System.',
   },
 ];
 
@@ -100,12 +100,11 @@ export default function NordicAlignmentMap() {
 
   return (
     <section className="diagram-box" aria-labelledby="nordic-map-heading">
-      <p className="eyebrow">Interactive architecture · String-pulling &amp; cross-market adoption</p>
       <h2 id="nordic-map-heading" className="diagram-heading">
         From a booking bottleneck to a three-country standard
       </h2>
       <p className="diagram-intro">
-        Select any stage along the chain to inspect what we uncovered, what unlocked adoption across Sweden, Norway, and Denmark, and what carried forward.
+        Select any stage to see what we saw, the turning point, and what came next.
       </p>
 
       <div className="fused-tabs fused-tabs--five" role="tablist" aria-label="Nordic alignment stages">
@@ -156,7 +155,7 @@ export default function NordicAlignmentMap() {
             <p className="gate-panel-rule">{active.turningPoint}</p>
           </div>
           <div>
-            <p className="diagram-sublabel mono">What carried forward</p>
+            <p className="diagram-sublabel mono">What came next</p>
             <p className="gate-panel-failure">{active.carriedForward}</p>
           </div>
         </div>
